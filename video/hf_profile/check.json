@@ -1,0 +1,209 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 11
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 185.43,
+    "samples": [
+      10.302,
+      30.905,
+      51.508,
+      72.112,
+      92.715,
+      113.318,
+      133.922,
+      154.525,
+      175.128
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      10.302,
+      51.508,
+      92.715,
+      133.922,
+      175.128
+    ],
+    "checked": 19,
+    "passed": 19
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"°C cooler\" at 24 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "°C cooler",
+        "selector": "#af-badge > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/airflow.html",
+        "bbox": {
+          "x": 1532,
+          "y": 247.94,
+          "width": 109.6,
+          "height": 29.38
+        },
+        "time": 52.007,
+        "times": [
+          38.386,
+          52.007
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 2.167,
+        "elements": [
+          {
+            "selector": "#af-badge > text:nth-of-type(2)",
+            "text": "°C cooler",
+            "fontPx": 24,
+            "time": 52.007,
+            "seconds": 2.167
+          },
+          {
+            "selector": "#airflow-kick",
+            "text": "How it works",
+            "fontPx": 26,
+            "time": 38.386,
+            "seconds": 15.788
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Modularity\" renders at 26 px for 25.70 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Modularity",
+        "selector": "#modular-kick",
+        "dataAttributes": {},
+        "sourceFile": "compositions/modular.html",
+        "bbox": {
+          "x": 120,
+          "y": 97.57,
+          "width": 213.55,
+          "height": 31
+        },
+        "time": 62.532,
+        "times": [
+          62.532
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 25.695,
+        "elements": [
+          {
+            "selector": "#modular-kick",
+            "text": "Modularity",
+            "fontPx": 26,
+            "time": 62.532,
+            "seconds": 25.695
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Urban heat island strategy\" renders at 26 px for 24.77 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Urban heat island strategy",
+        "selector": "#uhi-kick",
+        "dataAttributes": {},
+        "sourceFile": "compositions/uhi.html",
+        "bbox": {
+          "x": 120,
+          "y": 92.38,
+          "width": 511.66,
+          "height": 31
+        },
+        "time": 110.515,
+        "times": [
+          110.515
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 24.766,
+        "elements": [
+          {
+            "selector": "#uhi-kick",
+            "text": "Urban heat island strategy",
+            "fontPx": 26,
+            "time": 110.515,
+            "seconds": 24.766
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.30999999999999517,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "af0e7046-f931-428b-bfbe-1a8022048f2a",
+    "revision": "71f3bee8-ba6f-4ee9-a486-57e74b6809e4",
+    "report": "C:\\Users\\mosto\\Desktop\\COOLING\\video\\hf_profile\\.hyperframes\\artifacts\\checks\\af0e7046-f931-428b-bfbe-1a8022048f2a.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.9.13",
+    "updateAvailable": false
+  }
+}

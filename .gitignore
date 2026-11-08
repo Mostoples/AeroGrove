@@ -1,0 +1,35 @@
+# Data pribadi (NISN, tanda tangan)
+surat/
+
+# Kredensial & cache tool
+.firebase/
+.env*
+kaggle.json
+**/__pycache__/
+**/node_modules/
+**/.hyperframes/
+**/.waveform-cache/
+**/.thumbnails/
+.render.lock
+
+# Data mentah Kaggle (unduh ulang lewat calibration/)
+data/
+
+# Hasil render Blender & aset Sketchfab (lisensi pihak ketiga, ukuran GB)
+blender/frames/
+blender/edit_tmp/
+blender/scenes/
+blender/stills/
+blender/assets/*
+!blender/assets/CREDITS.txt
+blender/*.log
+blender/logs_*.txt
+
+# Video final & aset render video (besar; salinan web ada di assets/video/)
+video/*.mp4
+video/hf_logo/*.mp4
+video/hf_profile/assets/
+video/hf_profile/renders/
+
+# Office lock files
+~$*

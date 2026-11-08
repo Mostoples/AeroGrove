@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AeroGrove Poster A2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+@page{size:420mm 594mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g9:#0f3a24;--g8:#17482c;--g7:#1f6b43;--g5:#2fa873;--g3:#94dcb7;--g1:#eaf6ef;--terra:#c4693a;--lav:#7c58a8;--sky:#3fa9d9;--sun:#f2b632;--ink:#16301f;--muted:#4f6b5c}
+html,body{width:420mm;height:594mm;font-family:"Plus Jakarta Sans",Arial,sans-serif;color:var(--ink);background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:420mm;height:594mm;overflow:hidden;background:radial-gradient(160mm 120mm at 95% 22%,#e3f5ea 0,transparent 70%),radial-gradient(140mm 110mm at 0% 70%,#f6efe6 0,transparent 70%),#fbfdfb}
+header{position:relative;height:150mm;background:linear-gradient(135deg,#17482c 0%,#1f6b43 60%,#2a7d52 100%);color:#fff;padding:16mm 18mm 0;display:grid;grid-template-columns:150mm 1fr;gap:10mm;overflow:hidden}
+header::after{content:"";position:absolute;left:-30mm;right:-30mm;bottom:-34mm;height:60mm;background:#fbfdfb;border-radius:50%}
+.logo{width:138mm;filter:drop-shadow(0 4mm 8mm rgba(0,0,0,.25))}
+.hero{position:relative;z-index:1}
+.hero .tag{display:inline-block;font-weight:800;letter-spacing:.32em;font-size:5mm;color:var(--g3);margin:6mm 0 4mm}
+.hero h1{font-family:"Playfair Display",serif;font-size:12.2mm;line-height:1.12;font-weight:700}
+.hero h1 em{color:var(--sun);font-style:italic}
+.team{margin-top:6mm;font-size:4.6mm;line-height:1.55;color:#dff3e7}
+.team b{color:#fff}
+.hero-img{position:absolute;right:-6mm;top:78mm;width:0;height:0}
+main{position:relative;padding:0 18mm;margin-top:-22mm;z-index:2}
+.row{display:grid;gap:9mm;margin-bottom:9mm}
+.r3{grid-template-columns:1fr 1fr 1fr}.r2{grid-template-columns:1.25fr 1fr}.r2b{grid-template-columns:1fr 1.2fr}
+.card{background:#fff;border-radius:7mm;padding:8mm 8mm 7mm;box-shadow:0 3mm 10mm rgba(23,72,44,.12);position:relative;overflow:hidden}
+.card h2{font-family:"Playfair Display",serif;font-size:8.6mm;line-height:1.1;margin-bottom:4mm;color:var(--g8);display:flex;align-items:center;gap:4mm}
+.card h2 .n{flex:none;width:12mm;height:12mm;border-radius:50%;border:2.6mm solid var(--c,#2fa873);display:grid;place-items:center;font:800 5mm "Plus Jakarta Sans";color:var(--c,#2fa873)}
+.card p,.card li{font-size:4.25mm;line-height:1.5;color:var(--muted)}
+.card ul{padding-left:5mm}.card li{margin-bottom:1.2mm}
+.card img{width:100%;border-radius:4mm;display:block}
+.stat{display:flex;gap:4mm;margin-top:4mm}
+.stat div{flex:1;border-radius:5mm;padding:4mm;background:var(--g1);text-align:center}
+.stat b{display:block;font-family:"Playfair Display",serif;font-size:10mm;line-height:1.05;color:var(--c,#1f6b43)}
+.stat span{font-size:3.4mm;color:var(--muted);line-height:1.3;display:block;margin-top:1mm}
+.dark{background:linear-gradient(140deg,#17482c,#0f3a24);color:#fff}
+.dark h2{color:#fff}.dark p,.dark li{color:#cfeedd}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:4mm}
+.layers div{display:flex;gap:3mm;align-items:center;background:var(--g1);border-radius:4mm;padding:3mm}
+.layers i{flex:none;width:10mm;height:10mm;border-radius:50%;border:2.4mm solid var(--c);background:#fff}
+.layers b{font-size:3.8mm;color:var(--ink);line-height:1.25}
+.eq{background:var(--g1);border-radius:4mm;padding:3.5mm 5mm;font-family:"Cambria Math","Cambria",serif;font-size:5.2mm;color:var(--g9);margin:3mm 0}
+.big{font-family:"Playfair Display",serif;font-size:22mm;line-height:1;color:var(--g5)}
+.cases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.cases figure img{height:42mm;object-fit:cover}
+.cases figcaption{font-size:3.8mm;font-weight:700;margin-top:2mm;color:var(--ink)}
+footer{position:absolute;left:0;right:0;bottom:0;height:34mm;background:var(--g8);color:#dff3e7;display:flex;align-items:center;gap:8mm;padding:0 18mm}
+footer .qr{background:#fff;border-radius:3mm;padding:2mm;display:flex;gap:3mm;align-items:center}
+footer .qr img{width:24mm;height:24mm}
+footer .qr span{font-size:3.6mm;color:var(--g8);font-weight:700;width:30mm;line-height:1.3}
+footer .refs{flex:1;font-size:3.05mm;line-height:1.45}
+footer .refs b{color:#fff}
+.pill{display:inline-block;background:var(--sun);color:var(--g9);font-weight:800;font-size:3.6mm;padding:1.4mm 3.4mm;border-radius:99mm;margin-bottom:3mm}
+</style></head><body>
+<div class="page">
+<header>
+  <div><img class="logo" src="img/aerogrove_logo_white.png" alt="AeroGrove"></div>
+  <div class="hero">
+    <span class="tag">TROPICAL PUBLIC SPACE · 2026</span>
+    <h1>Eco-Modular Cooling Wall with Bamboo-Terracotta Composite and <em>Aromatic Herbs</em> Mitigating Urban Heat Island Effects</h1>
+    <p class="team"><b>Rizkyta Aufa Mutiagassania · Almira Edgina Nareswari Haryadi · Muhammad Athayya Al Ghofary · Dela Astiara</b> — SMA Negeri 1 Surakarta<br>
+    <b>Aida Malya Roselani · Farannisa Nadine Hermawan</b> — SMA Negeri 7 Surakarta</p>
+  </div>
+</header>
+<main>
+  <div class="row r3">
+    <section class="card" style="--c:#c4693a"><h2><span class="n">1</span>The problem</h2>
+      <p>Asphalt and concrete trap heat, creating urban heat islands. Commuters at open bus stops wait in direct sun, and air conditioning cannot cool open space.</p>
+      <div class="stat"><div style="--c:#c4693a"><b>31–33 °C</b><span>mean daily max, Surakarta (BMKG 2010–2020)</span></div><div style="--c:#7c58a8"><b>+1.5</b><span>peak thermal sensation at a bus stop: warm–hot</span></div></div>
+    </section>
+    <section class="card" style="--c:#2fa873"><h2><span class="n">2</span>Our solution</h2>
+      <img src="img/studio.jpg" alt="AeroGrove bus stop render" style="height:52mm;object-fit:cover">
+      <div class="layers">
+        <div style="--c:#17482c"><i></i><b>Solar DC fan</b></div><div style="--c:#c4693a"><i></i><b>Wet coir mat + terracotta tubes</b></div>
+        <div style="--c:#b8954a"><i></i><b>Bamboo frame</b></div><div style="--c:#2fa873"><i></i><b>Lavender · peppermint · lemongrass</b></div>
+      </div>
+    </section>
+    <section class="card" style="--c:#3fa9d9"><h2><span class="n">3</span>Modular 1 × 1 m</h2>
+      <img src="img/AG-01_cassette.png" alt="LibreCAD drawing of cassette">
+      <p style="margin-top:3mm">9 terracotta–coir tubes Ø290 mm, 5 planted in a repeating pattern, M8 corner bolts, shared water and 12 V bus. <b>12 cassettes = one bus stop.</b></p>
+    </section>
+  </div>
+
+  <div class="row r2">
+    <section class="card" style="--c:#7c58a8"><h2><span class="n">4</span>How it cools</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:center">
+        <div>
+          <div class="eq">T<sub>out</sub> = T<sub>in</sub> − ε (T<sub>in</sub> − T<sub>wb</sub>)<br>ε = 1 − exp(−NTU)<br>Q = ρ c<sub>p</sub> V̇ (T<sub>in</sub> − T<sub>out</sub>)</div>
+          <p>Water evaporating from the wet media absorbs heat. Wet-bulb temperature by Stull (2011); NTU analysis of the wetted surface.</p>
+          <p style="margin-top:3mm"><span class="big">13×</span><br><b style="color:#16301f">more effective</b> with a 100 mm wet coir mat (ε ≈ 0.75) than open tubes alone (ε ≈ 0.06).</p>
+        </div>
+        <img src="img/fig_ntu.png" alt="Effectiveness vs coir mat thickness">
+      </div>
+    </section>
+    <section class="card" style="--c:#2fa873"><h2><span class="n">5</span>Results (model)</h2>
+      <img src="img/fig_diurnal.png" alt="Simulated diurnal performance">
+      <div class="stat"><div><b>5.1 °C</b><span>peak cooling, April day</span></div><div style="--c:#7c58a8"><b>1.5→0.3</b><span>thermal sensation: warm → neutral</span></div><div style="--c:#c69214"><b>3.7×</b><span>solar energy vs load</span></div></div>
+    </section>
+  </div>
+
+  <div class="row r2b">
+    <section class="card dark" style="--c:#f2b632"><h2><span class="n" style="border-color:#f2b632;color:#f2b632">6</span>AIoT &amp; AI</h2>
+      <span class="pill">Live: aero-grove.web.app/apps</span>
+      <img src="img/console.jpg" alt="AIoT console" style="height:62mm;object-fit:cover;object-position:top">
+      <ul style="margin-top:3mm"><li>ESP32 sensors → Firebase every 10 s; 3D digital twin from Blender</li><li>AI picks the slowest fan that keeps comfort neutral, battery-aware</li><li>RLS learning detects a wetting fault in 230 s</li></ul>
+    </section>
+    <section class="card" style="--c:#c4693a"><h2><span class="n">7</span>One module, many spaces</h2>
+      <div class="cases">
+        <figure><img src="img/busstop_front.jpg" alt=""><figcaption>Bus stop · 6 × 2</figcaption></figure>
+        <figure><img src="img/park.jpg" alt=""><figcaption>City park pavilion</figcaption></figure>
+        <figure><img src="img/school_corridor.jpg" alt=""><figcaption>School corridor</figcaption></figure>
+      </div>
+      <h2 style="margin-top:6mm"><span class="n" style="--c:#17482c">8</span>Conclusion</h2>
+      <p>Local materials, modular design and low-power intelligence deliver up to 5 °C cooler air and neutral comfort, powered by the sun. Water supply is the key design constraint. <b>Next:</b> prototype and 14-day field validation.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="qr"><img src="img/qr_web.png" alt="QR to website"><span>Scan: website &amp; AIoT app</span></div>
+  <div class="refs"><b>Key references:</b> Oke (1982) QJRMS 108:1–24 · Santamouris (2014) Solar Energy 103:682–703 · Stull (2011) JAMC 50:2267–2269 · Rawangkul et al. (2008) IJSE 1:117–131 · Földváry Ličina et al. (2018) Build. Environ. 142:502–512 · Mora et al. (2017) Nat. Clim. Change 7:501–506 · Results are calibrated model estimates (BMKG, Open-Meteo, ASHRAE DB II).</div>
+  <img src="img/aerogrove_icon.png" alt="" style="height:22mm;background:#fff;border-radius:3mm;padding:1.5mm">
+</footer>
+</div>
+</body></html>

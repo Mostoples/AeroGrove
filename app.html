@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · AeroGrove</title>
+<meta name="theme-color" content="#17694a">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="loader" id="loader"><div class="leaf-spin"></div></div>
+<canvas id="wind" data-intensity=".45"></canvas>
+
+<div class="app page">
+  <aside class="side" id="side">
+    <a href="index.html" class="brand"><img class="brand-logo" src="assets/logo-mark.svg" alt="" height="40">AeroGrove</a>
+    <nav id="sideNav">
+      <button class="active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</button>
+      <button data-view="kontrol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Kontrol Modul</button>
+      <button data-view="simulasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>Simulasi</button>
+      <button data-view="tanaman"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>Tanaman</button>
+      <button data-view="logbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg>Logbook</button>
+      <a class="side-link" href="apps.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 21h8M12 15v6"/><circle cx="8" cy="9" r="1.5"/><circle cx="16" cy="9" r="1.5"/><path d="M9.5 9h5"/></svg>AIoT Console</a>
+      <button data-view="tentang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>Tentang & Tim</button>
+    </nav>
+    <div class="side-user">
+      <div class="avatar" id="uAv">AG</div>
+      <div style="min-width:0"><b id="uName">—</b><small id="uMail"></small></div>
+      <button title="Keluar" id="logout" style="margin-left:auto;color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </aside>
+
+  <div style="min-width:0">
+    <div class="mobile-top"><button id="openSide" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b class="brand" style="font-size:1.1rem">AeroGrove</b><span class="dot"></span></div>
+    <main class="main">
+      <div class="topbar">
+        <div><h1 id="greet">Halo!</h1><p id="viewSub">Ringkasan kondisi modul AeroGrove · Halte Surakarta</p></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <span class="pill"><span class="dot"></span>Modul #01 · Online</span>
+          <span class="pill" id="clock">--:--</span>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="v-dashboard" style="padding:0">
+        <div class="grid g4">
+          <div class="kpi"><div class="k-ico" style="background:#fff1e6">🌡️</div><small>Suhu luar</small><div class="v" id="kIn">--<span>°C</span></div><div class="trend" id="kFeel">terasa --</div></div>
+          <div class="kpi"><div class="k-ico" style="background:var(--g100)">🍃</div><small>Suhu keluaran</small><div class="v" id="kOut">--<span>°C</span></div><div class="trend" id="kDelta">▼ --</div></div>
+          <div class="kpi"><div class="k-ico" style="background:#e6f4fb">💧</div><small>Kelembapan keluaran</small><div class="v" id="kRH">--<span>%</span></div><div class="trend" id="kRHin">luar --</div></div>
+          <div class="kpi"><div class="k-ico" style="background:#fff8dc">☀️</div><small>Daya surya</small><div class="v" id="kSolar">--<span>W</span></div><div class="trend" id="kBatt">baterai --</div></div>
+        </div>
+        <div class="grid g3" style="margin-top:1.1rem">
+          <div class="panel span2">
+            <div class="panel-head"><div><h3>Suhu 60 detik terakhir</h3><p class="sub">Simulasi terkalibrasi: iklim BMKG 2010–2020 (Surakarta), radiasi Open-Meteo, kenyamanan ASHRAE DB II</p></div>
+              <div class="legend"><span><i style="background:#ef8a3d"></i>Luar</span><span><i style="background:var(--g500)"></i>Keluaran</span></div></div>
+            <canvas class="chart" id="chart"></canvas>
+          </div>
+          <div class="panel">
+            <h3>Modul langsung</h3><p class="sub">Kipas · tirai air · lapisan</p>
+            <div class="module" id="module">
+              <div class="m-layer m-fan"><svg viewBox="0 0 100 100"><g fill="#8a9a93"><circle cx="50" cy="50" r="8"/><path d="M50 42C45 25 55 12 64 18 70 24 60 38 50 42z"/><path d="M58 50C75 45 88 55 82 64 76 70 62 60 58 50z"/><path d="M50 58C55 75 45 88 36 82 30 76 40 62 50 58z"/><path d="M42 50C25 55 12 45 18 36 24 30 38 40 42 50z"/></g></svg><span class="m-tag">Kipas</span></div>
+              <div class="m-layer m-terra"><div class="m-rain"></div><span class="m-tag">Terakota</span></div>
+              <div class="m-layer m-bamboo"><span class="m-tag">Bambu</span></div>
+              <div class="m-layer m-plant" id="mPlant"><span class="m-tag">Tanaman</span></div>
+              <canvas class="m-air" id="mAir"></canvas>
+              <div class="m-light"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid g3" style="margin-top:1.1rem">
+          <div class="panel"><h3>Baterai</h3><p class="sub">Penyimpanan energi surya</p>
+            <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#e7f7ef" stroke-width="18" stroke-linecap="round"/><path id="gBatt" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#2fa873" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/></svg><b id="gBattV">--%</b></div></div>
+          <div class="panel"><h3>Tirai air</h3><p class="sub">Laju aliran pompa</p>
+            <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#e6f4fb" stroke-width="18" stroke-linecap="round"/><path id="gWater" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#5fb7d6" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/></svg><b id="gWaterV">-- L/mnt</b></div></div>
+          <div class="panel"><h3>Kenyamanan termal</h3><p class="sub" id="gComfortS">Skala sensasi termal ASHRAE</p>
+            <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#fff1e6" stroke-width="18" stroke-linecap="round"/><path id="gComfort" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#17694a" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/></svg><b id="gComfortV">--</b></div></div>
+        </div>
+      </section>
+
+      <!-- KONTROL -->
+      <section class="view" id="v-kontrol" style="padding:0">
+        <div class="grid g2">
+          <div class="panel">
+            <h3>Pengaturan modul</h3><p class="sub">Perubahan disimpan ke akunmu (Firebase)</p>
+            <div class="ctrl"><div><b>Sistem AeroGrove</b><small>Hidup / mati seluruh modul</small></div><label class="switch"><input type="checkbox" id="cPower" checked><span></span></label></div>
+            <div class="ctrl"><div><b>Tirai air (pompa)</b><small>Air mengalir atas → bawah</small></div><label class="switch"><input type="checkbox" id="cWater" checked><span></span></label></div>
+            <div class="ctrl"><div><b>Lampu warm light</b><small>Pencahayaan hangat 3000K</small></div><label class="switch"><input type="checkbox" id="cLight"><span></span></label></div>
+            <div class="ctrl" style="display:block"><div class="range-head"><span>Kecepatan kipas</span><b id="cFanV">60%</b></div><input type="range" id="cFan" min="0" max="100" value="60"></div>
+            <div class="ctrl"><div><b>Mode</b><small>Profil otomatis</small></div>
+              <div class="seg" id="cMode"><button data-m="eco">Eko</button><button data-m="auto" class="active">Auto</button><button data-m="boost">Boost</button></div></div>
+          </div>
+          <div class="panel">
+            <h3>Pratinjau aliran udara</h3><p class="sub">Gerakkan slider kipas, angin di layar ikut berubah</p>
+            <div class="module" id="module2" style="height:260px">
+              <div class="m-layer m-fan"><svg viewBox="0 0 100 100"><g fill="#8a9a93"><circle cx="50" cy="50" r="8"/><path d="M50 42C45 25 55 12 64 18 70 24 60 38 50 42z"/><path d="M58 50C75 45 88 55 82 64 76 70 62 60 58 50z"/><path d="M50 58C55 75 45 88 36 82 30 76 40 62 50 58z"/><path d="M42 50C25 55 12 45 18 36 24 30 38 40 42 50z"/></g></svg></div>
+              <div class="m-layer m-terra"><div class="m-rain"></div></div>
+              <div class="m-layer m-bamboo"></div>
+              <div class="m-layer m-plant">🪻🌿🌾</div>
+              <div class="m-light"></div>
+            </div>
+            <div class="grid g3" style="margin-top:1rem">
+              <div class="kpi"><small>Konsumsi</small><div class="v" id="pUse">--<span>W</span></div></div>
+              <div class="kpi"><small>Aliran udara</small><div class="v" id="pFlow">--<span>m³/s</span></div></div>
+              <div class="kpi"><small>Estimasi baterai</small><div class="v" id="pRun">--<span>jam</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULASI -->
+      <section class="view" id="v-simulasi" style="padding:0">
+        <div class="grid g2">
+          <div class="panel">
+            <h3>Kalkulator pendinginan evaporatif</h3><p class="sub">Model suhu bola basah Stull (2011) + efektivitas lapisan basah</p>
+            <div class="range"><div class="range-head">Suhu udara luar <b id="sTv">34°C</b></div><input type="range" id="sT" min="24" max="42" step=".5" value="34"></div>
+            <div class="range"><div class="range-head">Kelembapan relatif <b id="sRHv">60%</b></div><input type="range" id="sRH" min="30" max="95" value="60"></div>
+            <div class="range"><div class="range-head">Kecepatan kipas <b id="sFv">60%</b></div><input type="range" id="sF" min="10" max="100" value="60"></div>
+            <div class="range"><div class="range-head">Jumlah jenis tanaman <b id="sPv">5</b></div><input type="range" id="sP" min="0" max="5" value="5"></div>
+            <div class="ctrl"><div><b>Tirai air aktif</b></div><label class="switch"><input type="checkbox" id="sW" checked><span></span></label></div>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem">
+              <button class="btn btn-ghost" data-preset="34,60">☀️ Siang Solo</button>
+              <button class="btn btn-ghost" data-preset="38,45">🔥 Kemarau</button>
+              <button class="btn btn-ghost" data-preset="30,85">🌧️ Musim hujan</button>
+            </div>
+          </div>
+          <div class="panel sim-out" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+            <span class="small">Suhu udara keluar</span>
+            <div class="temp-big" id="sOut">--</div>
+            <div class="delta" id="sD">--</div>
+            <div class="compare"><div><b id="sWB">--</b>Bola basah</div><div><b id="sRHo">--</b>RH keluar</div><div><b id="sEff">--</b>Efektivitas</div></div>
+            <canvas id="sCurve" style="width:100%;height:170px;margin-top:1.2rem"></canvas>
+            <p class="small">Kurva: suhu keluaran vs kelembapan (suhu luar tetap). Pendinginan evaporatif paling efektif saat udara kering.</p>
+            <button class="btn btn-primary" id="sSave" style="margin-top:1rem">Simpan ke logbook</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TANAMAN -->
+      <section class="view" id="v-tanaman" style="padding:0">
+        <div class="panel">
+          <h3>Racik komposisi tanaman</h3><p class="sub">Pilih tanaman di lapisan vertical farming. Profil efek akan berubah.</p>
+          <div class="herb-pick" id="herbPick"></div>
+          <div class="mood" id="mood"></div>
+        </div>
+        <div class="grid g3" id="herbCards" style="margin-top:1.1rem"></div>
+      </section>
+
+      <!-- LOGBOOK -->
+      <section class="view" id="v-logbook" style="padding:0">
+        <div class="grid g3">
+          <div class="panel">
+            <h3>Catat observasi</h3><p class="sub">Tersimpan di Firebase Realtime Database</p>
+            <form id="logForm">
+              <div class="field"><label>Lokasi</label><input id="lLoc" value="Halte Manahan, Surakarta" required></div>
+              <div class="grid g2" style="gap:.6rem"><div class="field"><label>Suhu luar (°C)</label><input id="lIn" type="number" step=".1" required placeholder="34.5"></div>
+              <div class="field"><label>Suhu keluar (°C)</label><input id="lOut" type="number" step=".1" required placeholder="28.9"></div></div>
+              <div class="field"><label>Kelembapan (%)</label><input id="lRH" type="number" step="1" placeholder="60"></div>
+              <div class="field"><label>Catatan</label><textarea id="lNote" rows="3" placeholder="Aroma lavender terasa, pengunjung merasa nyaman…"></textarea></div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center">Simpan catatan</button>
+            </form>
+          </div>
+          <div class="panel span2">
+            <div class="panel-head"><div><h3>Riwayat observasi</h3><p class="sub" id="logStat">Memuat…</p></div><button class="btn btn-ghost" id="exportCsv">Unduh CSV</button></div>
+            <div style="overflow-x:auto"><table class="table"><thead><tr><th>Waktu</th><th>Lokasi</th><th>Luar</th><th>Keluar</th><th>ΔT</th><th>RH</th><th>Catatan</th><th></th></tr></thead><tbody id="logBody"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TENTANG -->
+      <section class="view" id="v-tentang" style="padding:0">
+        <div class="panel" style="display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:center" id="aboutPanel">
+          <img src="assets/halte-modular.jpg" alt="Render AeroGrove di halte bus" style="border-radius:16px">
+          <div>
+            <span class="eyebrow">Judul Penelitian</span>
+            <h2 style="font-size:1.5rem;margin:.8rem 0">AeroGrove: Eco-Modular Cooling Wall with Bamboo-Terracotta Composite and Aromatic Herbs Mitigating Urban Heat Island Effects in Tropical Public Space</h2>
+            <p class="small">Dinding pendingin modular untuk halte bus dan ruang publik terbuka. Lapisan terakota–serabut kelapa yang dibasahi tirai air, rangka bambu, dan vertical farming aromatik, dengan kipas dan lampu warm light bertenaga panel surya serta baterai.</p>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:1.1rem"><h3>Kalibrasi model</h3><p class="sub">Dataset Kaggle yang dipakai untuk menyetel simulasi dashboard</p><div id="calInfo" class="grid g2"></div></div>
+        <div class="team-grid" id="teamGrid" style="margin-top:1.1rem"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/wind.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/calibration.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

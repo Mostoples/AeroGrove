@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+ <defs>
+  <linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0b4a31"/><stop offset=".5" stop-color="#1f8a5e"/><stop offset="1" stop-color="#6fd3a0"/></linearGradient>
+  <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#df8d57"/><stop offset="1" stop-color="#a64b20"/></linearGradient>
+  <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fa873"/><stop offset="1" stop-color="#7fd6ff"/></linearGradient>
+  <clipPath id="leafclip"><path id="leafp" d="M138 418 C 118 282 214 150 392 120 C 410 292 300 412 138 418 Z"/></clipPath>
+ </defs>
+ <!-- modul terakota (celah di sisi kanan tempat angin keluar) -->
+ <path d="M346 214 L262 66 Q256 56 250 66 L48 420 Q43 430 54 430 L458 430 Q469 430 464 420 L434 368"
+       fill="none" stroke="url(#tg)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+ <!-- daun -->
+ <path d="M138 418 C 118 282 214 150 392 120 C 410 292 300 412 138 418 Z" fill="url(#lg)"/>
+ <!-- arus angin: hijau-biru di luar daun -->
+ <g fill="none" stroke="url(#wg)" stroke-linecap="round">
+  <path d="M150 352 C 240 330 300 290 380 268 C 430 254 478 262 482 236 C 485 214 456 208 448 226" stroke-width="15"/>
+  <path d="M190 398 C 270 376 330 336 400 318 C 440 308 470 312 492 302" stroke-width="11"/>
+ </g>
+ <!-- arus angin: putih di dalam daun -->
+ <g clip-path="url(#leafclip)" fill="none" stroke="#fff" stroke-linecap="round">
+  <path d="M150 352 C 240 330 300 290 380 268" stroke-width="15"/>
+  <path d="M190 398 C 270 376 330 336 400 318" stroke-width="11"/>
+  <path d="M150 300 C 220 284 280 236 330 190" stroke-width="9" opacity=".9"/>
+ </g>
+</svg>

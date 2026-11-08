@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AeroGrove Tri-fold Brochure</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+@page{size:297mm 210mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g9:#0f3a24;--g8:#17482c;--g7:#1f6b43;--g5:#2fa873;--g3:#94dcb7;--g1:#eaf6ef;--terra:#c4693a;--lav:#7c58a8;--sky:#3fa9d9;--sun:#f2b632;--ink:#16301f;--muted:#4f6b5c}
+body{font-family:"Plus Jakarta Sans",Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:297mm;height:210mm;display:grid;grid-template-columns:99mm 99mm 99mm;page-break-after:always;overflow:hidden}
+.p{position:relative;padding:11mm 9mm 9mm;overflow:hidden}
+h2{font-family:"Playfair Display",serif;font-size:7mm;line-height:1.1;color:var(--g8);margin-bottom:3mm}
+h3{font-size:4mm;margin:3mm 0 1.2mm;color:var(--g7)}
+p,li{font-size:3.25mm;line-height:1.48;color:var(--muted)}
+ul{padding-left:4mm}li{margin-bottom:.8mm}
+img{display:block;width:100%;border-radius:3mm}
+.ring{display:inline-grid;place-items:center;width:8mm;height:8mm;border-radius:50%;border:2mm solid var(--c);font:800 3.2mm "Plus Jakarta Sans";color:var(--c);margin-right:2mm;vertical-align:middle}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin:3mm 0}
+.stat div{background:var(--g1);border-radius:3mm;padding:2.5mm;text-align:center}
+.stat b{display:block;font-family:"Playfair Display",serif;font-size:7mm;color:var(--c,#1f6b43);line-height:1.05}
+.stat span{font-size:2.7mm;color:var(--muted);line-height:1.25;display:block}
+/* sampul */
+.cover{background:linear-gradient(160deg,#1f6b43,#17482c 55%,#0f3a24);color:#fff;display:flex;flex-direction:column}
+.cover .logo{width:76mm;margin:2mm auto 4mm;filter:drop-shadow(0 2mm 4mm rgba(0,0,0,.3))}
+.cover h1{font-family:"Playfair Display",serif;font-size:6.2mm;line-height:1.2;text-align:center;font-weight:600}
+.cover h1 em{color:var(--sun)}
+.cover .photo{margin-top:auto;border-radius:4mm;height:62mm;object-fit:cover;border:1.2mm solid rgba(255,255,255,.25)}
+.cover .sch{font-size:3mm;text-align:center;color:#cfeedd;margin-top:3mm}
+.back{background:#f4faf6}
+.flap{background:#fff}
+.dark{background:var(--g8)}.dark h2{color:#fff}.dark p,.dark li{color:#cfeedd}.dark h3{color:var(--sun)}
+.qr{display:flex;gap:3mm;align-items:center;background:#fff;border-radius:3mm;padding:2.5mm;margin-top:3mm}
+.qr img{width:22mm;height:22mm;border-radius:0}
+.qr span{font-size:3mm;font-weight:700;color:var(--g8);line-height:1.35}
+.eq{background:var(--g1);border-radius:3mm;padding:2.5mm 3mm;font-family:"Cambria Math","Cambria",serif;font-size:3.7mm;color:var(--g9);margin:2mm 0}
+.band{position:absolute;left:0;right:0;bottom:0;height:7mm;background:repeating-linear-gradient(90deg,var(--g5) 0 33%,var(--terra) 33% 66%,var(--lav) 66% 100%)}
+.tl{display:grid;gap:2mm;margin-top:2mm}
+.tl div{display:flex;gap:2mm;align-items:flex-start;background:var(--g1);border-radius:3mm;padding:2mm}
+.tl b{font-size:3.2mm;color:var(--ink)}
+</style></head><body>
+
+<!-- ============ SISI LUAR: lipatan dalam | belakang | sampul ============ -->
+<div class="sheet">
+  <section class="p flap">
+    <h2>Why it matters</h2>
+    <p>Urban heat islands make tropical cities hotter than their surroundings. People waiting at bus stops are among the most exposed, and air conditioning cannot cool open space.</p>
+    <div class="stat"><div style="--c:#c4693a"><b>31–33 °C</b><span>mean daily maximum in Surakarta</span></div><div style="--c:#7c58a8"><b>30 %</b><span>of people face deadly heat ≥ 20 days/yr</span></div></div>
+    <img src="img/busstop_wide.jpg" alt="Bus stop render" style="height:52mm;object-fit:cover">
+    <h3>Our idea</h3>
+    <p>Cool the air with nature: water, terracotta, coconut coir, bamboo, aromatic plants and sunlight, packed into a modular wall that anyone can repeat.</p>
+    <div class="band"></div>
+  </section>
+  <section class="p back">
+    <h2>Meet the team</h2>
+    <ul>
+      <li><b>Rizkyta Aufa Mutiagassania</b> · SMAN 1 Surakarta</li>
+      <li><b>Almira Edgina Nareswari Haryadi</b> · SMAN 1 Surakarta</li>
+      <li><b>Muhammad Athayya Al Ghofary</b> · SMAN 1 Surakarta</li>
+      <li><b>Dela Astiara</b> · SMAN 1 Surakarta</li>
+      <li><b>Aida Malya Roselani</b> · SMAN 7 Surakarta</li>
+      <li><b>Farannisa Nadine Hermawan</b> · SMAN 7 Surakarta</li>
+    </ul>
+    <h3>Try the live AIoT app</h3>
+    <p>Monitor every module, see the 3D digital twin, and test the AI controller.</p>
+    <div class="qr"><img src="img/qr_apps.png" alt="QR to AIoT app"><span>aero-grove.web.app/apps<br><span style="font-weight:500;color:#4f6b5c">scan with your phone</span></span></div>
+    <h3>Mentored by</h3>
+    <p>Mersif Academy — research &amp; innovation mentoring for students.</p>
+    <img src="img/aerogrove_logo.png" alt="AeroGrove" style="width:52mm;margin:5mm auto 0;border-radius:0">
+    <div class="band"></div>
+  </section>
+  <section class="p cover">
+    <img class="logo" src="img/aerogrove_logo_white.png" alt="AeroGrove">
+    <h1>Eco-Modular Cooling Wall with Bamboo-Terracotta Composite and <em>Aromatic Herbs</em></h1>
+    <p class="sch">Mitigating urban heat island effects in tropical public space</p>
+    <img class="photo" src="img/busstop_front.jpg" alt="AeroGrove bus stop">
+    <p class="sch">SMA Negeri 1 Surakarta · SMA Negeri 7 Surakarta · 2026</p>
+  </section>
+</div>
+
+<!-- ============ SISI DALAM ============ -->
+<div class="sheet">
+  <section class="p" style="background:#fff">
+    <h2>Four layers, one cool breeze</h2>
+    <img src="img/studio.jpg" alt="AeroGrove wall" style="height:40mm;object-fit:cover">
+    <div class="tl">
+      <div><span class="ring" style="--c:#17482c">1</span><p><b>Solar DC fan</b> pulls hot air through the wall.</p></div>
+      <div><span class="ring" style="--c:#c4693a">2</span><p><b>Wet coir mat + terracotta tubes</b>: water evaporates and absorbs heat.</p></div>
+      <div><span class="ring" style="--c:#b8954a">3</span><p><b>Bamboo frame</b>: light, renewable, local.</p></div>
+      <div><span class="ring" style="--c:#2fa873">4</span><p><b>Lavender, peppermint, lemongrass</b> for a calming scent.</p></div>
+    </div>
+    <h3>Modular 1 × 1 m cassette</h3>
+    <p>9 tubes Ø290 mm · 5 planted in the same pattern · bolted together · 12 cassettes make one bus stop.</p>
+    <div class="band"></div>
+  </section>
+  <section class="p" style="background:#f4faf6">
+    <h2>How cool is it?</h2>
+    <div class="eq">T<sub>out</sub> = T<sub>in</sub> − ε (T<sub>in</sub> − T<sub>wb</sub>)</div>
+    <img src="img/fig_diurnal.png" alt="Simulated day" style="border-radius:2mm">
+    <div class="stat"><div style="--c:#2fa873"><b>5.1 °C</b><span>peak cooling (simulated April day)</span></div><div style="--c:#7c58a8"><b>1.5→0.3</b><span>thermal sensation: warm → neutral</span></div>
+      <div style="--c:#c69214"><b>3.7×</b><span>solar energy vs daily load</span></div><div style="--c:#3fa9d9"><b>13×</b><span>more effective with wet coir mat</span></div></div>
+    <p style="font-size:2.8mm">Calibrated model estimates using BMKG climate data, Open-Meteo solar data and the ASHRAE Global Thermal Comfort Database II. Field validation is the next step.</p>
+    <div class="band"></div>
+  </section>
+  <section class="p dark">
+    <h2>Smart, solar, scalable</h2>
+    <img src="img/console.jpg" alt="AIoT console" style="height:40mm;object-fit:cover;object-position:top">
+    <ul style="margin-top:2.5mm"><li>ESP32 sensors send data to Firebase every 10 s</li><li>AI keeps comfort neutral with the slowest, quietest fan</li><li>Detects dry or blocked media in about 4 minutes</li></ul>
+    <h3>One module, many places</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2mm">
+      <img src="img/park.jpg" alt="Park" style="height:24mm;object-fit:cover"><img src="img/school_corridor.jpg" alt="School" style="height:24mm;object-fit:cover">
+    </div>
+    <p style="margin-top:2mm">Bus stops · parks · school yards — a network of cool spots across the city.</p>
+  </section>
+</div>
+</body></html>

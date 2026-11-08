@@ -1,0 +1,25 @@
+card c_p_open.png
+card c_app.png
+card c_team.png
+card c_p_end.png
+card c_credit.png
+MUSIC calm 188.4s C:\Users\mosto\Desktop\COOLING\video\hf_profile\assets\music\calm.wav
+clip A01_establish ok
+clip A02_orbit ok
+clip A03_modules ok
+clip A04_backfan ok
+clip A05_airflow ok
+clip A06_roof ok
+clip A07_wide_bus ok
+clip A08_people ok
+clip B01_establish ok
+clip B02_walk ok
+clip B04_detail ok
+clip C01_establish ok
+clip C02_corridor ok
+clip C03_students ok
+clip LOGO_intro ok
+clip S01_turntable ok
+clip S02_front ok
+clip S03_explode ok
+clip S04_modular ok

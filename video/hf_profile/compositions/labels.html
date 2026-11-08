@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .lb { position: absolute; left: 110px; top: 96px; visibility: hidden; }
+    .chip { display: inline-flex; align-items: center; gap: 16px; padding: 14px 28px 14px 20px; border-radius: 999px;
+             background: rgba(255, 255, 255, 0.92); color: #0b3d2a; font-family: Inter, sans-serif; font-weight: 700;
+             font-size: 30px; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+    .chip i { width: 14px; height: 14px; border-radius: 50%; background: #2fa873; box-shadow: 0 0 0 6px rgba(47,168,115,.22); }
+  </style>
+  <div id="root" data-composition-id="labels" data-width="1920" data-height="1080">
+    <div id="lb-problem" class="lb"><div id="lb-problem-in" class="chip"><i></i>The problem</div></div>
+    <div id="lb-heat" class="lb"><div id="lb-heat-in" class="chip"><i></i>Urban heat island</div></div>
+    <div id="lb-solution" class="lb"><div id="lb-solution-in" class="chip"><i></i>The solution</div></div>
+    <div id="lb-layers" class="lb"><div id="lb-layers-in" class="chip"><i></i>Four layers</div></div>
+    <div id="lb-assemble" class="lb"><div id="lb-assemble-in" class="chip"><i></i>Modular assembly</div></div>
+    <div id="lb-result" class="lb"><div id="lb-result-in" class="chip"><i></i>The result</div></div>
+    <div id="lb-energy" class="lb"><div id="lb-energy-in" class="chip"><i></i>Solar powered</div></div>
+    <div id="lb-case1" class="lb"><div id="lb-case1-in" class="chip"><i></i>Case study 01 · City bus stop</div></div>
+    <div id="lb-case2" class="lb"><div id="lb-case2-in" class="chip"><i></i>Case study 02 · City park</div></div>
+    <div id="lb-case3" class="lb"><div id="lb-case3-in" class="chip"><i></i>Case study 03 · School yard</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#lb-problem", {visibility: "visible"}, 13.806); tl.fromTo("#lb-problem-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 13.806); tl.to("#lb-problem-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 20.924); tl.set("#lb-problem", {visibility: "hidden"}, 21.224);
+    tl.set("#lb-heat", {visibility: "visible"}, 21.874); tl.fromTo("#lb-heat-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 21.874); tl.to("#lb-heat-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 29.544); tl.set("#lb-heat", {visibility: "hidden"}, 29.844);
+    tl.set("#lb-solution", {visibility: "visible"}, 30.494); tl.fromTo("#lb-solution-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 30.494); tl.to("#lb-solution-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 37.564); tl.set("#lb-solution", {visibility: "hidden"}, 37.864);
+    tl.set("#lb-layers", {visibility: "visible"}, 54.762); tl.fromTo("#lb-layers-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 54.762); tl.to("#lb-layers-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 62.432); tl.set("#lb-layers", {visibility: "hidden"}, 62.732);
+    tl.set("#lb-assemble", {visibility: "visible"}, 90.35); tl.fromTo("#lb-assemble-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 90.35); tl.to("#lb-assemble-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 97.9); tl.set("#lb-assemble", {visibility: "hidden"}, 98.2);
+    tl.set("#lb-result", {visibility: "visible"}, 98.85); tl.fromTo("#lb-result-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 98.85); tl.to("#lb-result-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 105.08); tl.set("#lb-result", {visibility: "hidden"}, 105.38);
+    tl.set("#lb-energy", {visibility: "visible"}, 106.03); tl.fromTo("#lb-energy-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 106.03); tl.to("#lb-energy-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 111.612); tl.set("#lb-energy", {visibility: "hidden"}, 111.912);
+    tl.set("#lb-case1", {visibility: "visible"}, 137.174); tl.fromTo("#lb-case1-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 137.174); tl.to("#lb-case1-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 142.996); tl.set("#lb-case1", {visibility: "hidden"}, 143.296);
+    tl.set("#lb-case2", {visibility: "visible"}, 143.946); tl.fromTo("#lb-case2-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 143.946); tl.to("#lb-case2-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 149.216); tl.set("#lb-case2", {visibility: "hidden"}, 149.516);
+    tl.set("#lb-case3", {visibility: "visible"}, 150.166); tl.fromTo("#lb-case3-in", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 150.166); tl.to("#lb-case3-in", {opacity: 0, x: -16, duration: 0.3, ease: "power2.in"}, 156.564); tl.set("#lb-case3", {visibility: "hidden"}, 156.864);
+    window.__timelines["labels"] = tl;
+  </script>
+</template>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground: #0b3d2a; --ink: #ffffff; --g500: #2fa873; --g300: #94dcb7; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: Inter, sans-serif; }
+      #bg { position: absolute; inset: 0; background: #0b3d2a; }
+      video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      .card { position: absolute; inset: 0; overflow: hidden; }
+      .card img { width: 1920px; height: 1080px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="187.440" data-width="1920" data-height="1080" data-fps="30">
+      <div id="bg"></div>
+      <video id="v-logo-0" class="clip" src="assets/clips/LOGO_intro.mp4" data-start="0.000" data-duration="6.500" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:1"></video>
+      <div id="card-title" data-composition-id="card-title" data-composition-src="compositions/card-title.html" class="clip" data-start="6.050" data-duration="7.606" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <video id="v-problem-0" class="clip" src="assets/clips/A07_wide_bus.mp4" data-start="13.206" data-duration="8.518" data-playback-rate="0.587" data-track-index="1" muted playsinline style="z-index:3"></video>
+      <video id="v-heat-0" class="clip" src="assets/clips/A01_establish.mp4" data-start="21.274" data-duration="9.070" data-playback-rate="0.551" data-track-index="1" muted playsinline style="z-index:4"></video>
+      <video id="v-solution-0" class="clip" src="assets/clips/S01_turntable.mp4" data-start="29.894" data-duration="8.470" data-playback-rate="0.590" data-track-index="1" muted playsinline style="z-index:5"></video>
+      <div id="airflow" data-composition-id="airflow" data-composition-src="compositions/airflow.html" class="clip" data-start="37.914" data-duration="16.698" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <video id="v-layers-0" class="clip" src="assets/clips/S03_explode.mp4" data-start="54.162" data-duration="9.070" data-playback-rate="0.551" data-track-index="1" muted playsinline style="z-index:7"></video>
+      <div id="modular" data-composition-id="modular" data-composition-src="compositions/modular.html" class="clip" data-start="62.782" data-duration="27.418" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:8"></div>
+      <video id="v-assemble-0" class="clip" src="assets/clips/S04_modular.mp4" data-start="89.750" data-duration="8.950" data-playback-rate="0.559" data-track-index="1" muted playsinline style="z-index:9"></video>
+      <video id="v-result-0" class="clip" src="assets/clips/A05_airflow.mp4" data-start="98.250" data-duration="4.265" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:10"></video>
+      <video id="v-result-1" class="clip" src="assets/clips/A03_modules.mp4" data-start="102.065" data-duration="3.815" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:11"></video>
+      <video id="v-energy-0" class="clip" src="assets/clips/A06_roof.mp4" data-start="105.430" data-duration="3.941" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:12"></video>
+      <video id="v-energy-1" class="clip" src="assets/clips/A04_backfan.mp4" data-start="108.921" data-duration="3.491" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:13"></video>
+      <div id="uhi" data-composition-id="uhi" data-composition-src="compositions/uhi.html" class="clip" data-start="111.962" data-duration="25.062" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:14"></div>
+      <video id="v-case1-0" class="clip" src="assets/clips/A02_orbit.mp4" data-start="136.574" data-duration="4.061" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:15"></video>
+      <video id="v-case1-1" class="clip" src="assets/clips/A08_people.mp4" data-start="140.185" data-duration="3.611" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:16"></video>
+      <video id="v-case2-0" class="clip" src="assets/clips/B01_establish.mp4" data-start="143.346" data-duration="2.673" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:17"></video>
+      <video id="v-case2-1" class="clip" src="assets/clips/B02_walk.mp4" data-start="145.569" data-duration="2.673" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:18"></video>
+      <video id="v-case2-2" class="clip" src="assets/clips/B04_detail.mp4" data-start="147.793" data-duration="2.223" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:19"></video>
+      <video id="v-case3-0" class="clip" src="assets/clips/C01_establish.mp4" data-start="149.566" data-duration="3.049" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:20"></video>
+      <video id="v-case3-1" class="clip" src="assets/clips/C02_corridor.mp4" data-start="152.165" data-duration="3.049" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:21"></video>
+      <video id="v-case3-2" class="clip" src="assets/clips/C03_students.mp4" data-start="154.765" data-duration="2.599" data-playback-rate="1.000" data-track-index="1" muted playsinline style="z-index:22"></video>
+      <div id="card-app" data-composition-id="card-app" data-composition-src="compositions/card-app.html" class="clip" data-start="156.914" data-duration="7.390" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:23"></div>
+      <div id="card-team" data-composition-id="card-team" data-composition-src="compositions/card-team.html" class="clip" data-start="163.854" data-duration="8.302" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:24"></div>
+      <video id="v-outro-0" class="clip" src="assets/clips/S02_front.mp4" data-start="171.706" data-duration="6.238" data-playback-rate="0.802" data-track-index="1" muted playsinline style="z-index:25"></video>
+      <div id="card-endcard" data-composition-id="card-endcard" data-composition-src="compositions/card-endcard.html" class="clip" data-start="177.494" data-duration="4.950" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:26"></div>
+      <div id="card-credits" data-composition-id="card-credits" data-composition-src="compositions/card-credits.html" class="clip" data-start="181.994" data-duration="5.450" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:27"></div>
+      <div id="labels" data-composition-id="labels" data-composition-src="compositions/labels.html" class="clip" data-start="0" data-duration="187.440" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:900"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" class="clip" data-start="0" data-duration="187.440" data-track-index="4" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index:950"></div>
+      <audio id="vo-intro" class="clip" src="assets/vo/intro.mp3" data-start="6.600" data-duration="5.856" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-problem" class="clip" src="assets/vo/problem.mp3" data-start="13.756" data-duration="6.768" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-uhi" class="clip" src="assets/vo/uhi.mp3" data-start="21.824" data-duration="7.320" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-solution" class="clip" src="assets/vo/solution.mp3" data-start="30.444" data-duration="6.720" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-how1" class="clip" src="assets/vo/how1.mp3" data-start="38.464" data-duration="8.280" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-how2" class="clip" src="assets/vo/how2.mp3" data-start="47.124" data-duration="6.288" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-layers" class="clip" src="assets/vo/layers.mp3" data-start="54.712" data-duration="7.320" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-mod1" class="clip" src="assets/vo/mod1.mp3" data-start="63.332" data-duration="4.776" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-mod2" class="clip" src="assets/vo/mod2.mp3" data-start="68.488" data-duration="8.568" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-mod3" class="clip" src="assets/vo/mod3.mp3" data-start="77.436" data-duration="5.760" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-mod4" class="clip" src="assets/vo/mod4.mp3" data-start="83.576" data-duration="5.424" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-assemble" class="clip" src="assets/vo/assemble.mp3" data-start="90.300" data-duration="7.200" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-result" class="clip" src="assets/vo/result.mp3" data-start="98.800" data-duration="5.880" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-energy" class="clip" src="assets/vo/energy.mp3" data-start="105.980" data-duration="5.232" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-uhi0" class="clip" src="assets/vo/uhi0.mp3" data-start="112.512" data-duration="3.144" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-uhi1" class="clip" src="assets/vo/uhi1.mp3" data-start="116.036" data-duration="2.928" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-uhi2" class="clip" src="assets/vo/uhi2.mp3" data-start="119.344" data-duration="3.696" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-uhi3" class="clip" src="assets/vo/uhi3.mp3" data-start="123.420" data-duration="4.536" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-uhi4" class="clip" src="assets/vo/uhi4.mp3" data-start="128.336" data-duration="7.488" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-case1" class="clip" src="assets/vo/case1.mp3" data-start="137.124" data-duration="5.472" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-case2" class="clip" src="assets/vo/case2.mp3" data-start="143.896" data-duration="4.920" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-case3" class="clip" src="assets/vo/case3.mp3" data-start="150.116" data-duration="6.048" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-app" class="clip" src="assets/vo/app.mp3" data-start="157.464" data-duration="5.640" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-team" class="clip" src="assets/vo/team.mp3" data-start="164.404" data-duration="6.552" data-volume="1" data-track-index="5"></audio>
+      <audio id="vo-outro" class="clip" src="assets/vo/outro.mp3" data-start="172.256" data-duration="4.488" data-volume="1" data-track-index="5"></audio>
+      <audio id="music" class="clip" src="assets/music/calm.wav" data-start="0" data-duration="187.440" data-volume="1" data-fade-out="3" data-track-index="6" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 1.0}, {"t": 6.0, "v": 1.0}, {"t": 6.25, "v": 0.42}, {"t": 6.6, "v": 0.13}, {"t": 12.456, "v": 0.13}, {"t": 12.906, "v": 0.42}, {"t": 13.406, "v": 0.42}, {"t": 13.756, "v": 0.13}, {"t": 20.524, "v": 0.13}, {"t": 20.974, "v": 0.42}, {"t": 21.474, "v": 0.42}, {"t": 21.824, "v": 0.13}, {"t": 29.144, "v": 0.13}, {"t": 29.594, "v": 0.42}, {"t": 30.094, "v": 0.42}, {"t": 30.444, "v": 0.13}, {"t": 37.164, "v": 0.13}, {"t": 37.614, "v": 0.42}, {"t": 38.114, "v": 0.42}, {"t": 38.464, "v": 0.13}, {"t": 46.744, "v": 0.13}, {"t": 46.774, "v": 0.42}, {"t": 47.124, "v": 0.13}, {"t": 47.194, "v": 0.42}, {"t": 53.412, "v": 0.13}, {"t": 53.862, "v": 0.42}, {"t": 54.362, "v": 0.42}, {"t": 54.712, "v": 0.13}, {"t": 62.032, "v": 0.13}, {"t": 62.482, "v": 0.42}, {"t": 62.982, "v": 0.42}, {"t": 63.332, "v": 0.13}, {"t": 68.108, "v": 0.13}, {"t": 68.138, "v": 0.42}, {"t": 68.488, "v": 0.13}, {"t": 68.558, "v": 0.42}, {"t": 77.056, "v": 0.13}, {"t": 77.086, "v": 0.42}, {"t": 77.436, "v": 0.13}, {"t": 77.506, "v": 0.42}, {"t": 83.196, "v": 0.13}, {"t": 83.226, "v": 0.42}, {"t": 83.576, "v": 0.13}, {"t": 83.646, "v": 0.42}, {"t": 89.0, "v": 0.13}, {"t": 89.45, "v": 0.42}, {"t": 89.95, "v": 0.42}, {"t": 90.3, "v": 0.13}, {"t": 97.5, "v": 0.13}, {"t": 97.95, "v": 0.42}, {"t": 98.45, "v": 0.42}, {"t": 98.8, "v": 0.13}, {"t": 104.68, "v": 0.13}, {"t": 105.13, "v": 0.42}, {"t": 105.63, "v": 0.42}, {"t": 105.98, "v": 0.13}, {"t": 111.212, "v": 0.13}, {"t": 111.662, "v": 0.42}, {"t": 112.162, "v": 0.42}, {"t": 112.512, "v": 0.13}, {"t": 115.656, "v": 0.13}, {"t": 115.686, "v": 0.42}, {"t": 116.036, "v": 0.13}, {"t": 116.106, "v": 0.42}, {"t": 118.964, "v": 0.13}, {"t": 118.994, "v": 0.42}, {"t": 119.344, "v": 0.13}, {"t": 119.414, "v": 0.42}, {"t": 123.04, "v": 0.13}, {"t": 123.07, "v": 0.42}, {"t": 123.42, "v": 0.13}, {"t": 123.49, "v": 0.42}, {"t": 127.956, "v": 0.13}, {"t": 127.986, "v": 0.42}, {"t": 128.336, "v": 0.13}, {"t": 128.406, "v": 0.42}, {"t": 135.824, "v": 0.13}, {"t": 136.274, "v": 0.42}, {"t": 136.774, "v": 0.42}, {"t": 137.124, "v": 0.13}, {"t": 142.596, "v": 0.13}, {"t": 143.046, "v": 0.42}, {"t": 143.546, "v": 0.42}, {"t": 143.896, "v": 0.13}, {"t": 148.816, "v": 0.13}, {"t": 149.266, "v": 0.42}, {"t": 149.766, "v": 0.42}, {"t": 150.116, "v": 0.13}, {"t": 156.164, "v": 0.13}, {"t": 156.614, "v": 0.42}, {"t": 157.114, "v": 0.42}, {"t": 157.464, "v": 0.13}, {"t": 163.104, "v": 0.13}, {"t": 163.554, "v": 0.42}, {"t": 164.054, "v": 0.42}, {"t": 164.404, "v": 0.13}, {"t": 170.956, "v": 0.13}, {"t": 171.406, "v": 0.42}, {"t": 171.906, "v": 0.42}, {"t": 172.256, "v": 0.13}, {"t": 176.744, "v": 0.13}, {"t": 177.194, "v": 0.42}, {"t": 187.44, "v": 0.42}]}]}'></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#card-title", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 6.050);
+      tl.fromTo("#v-problem-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 13.206);
+      tl.fromTo("#v-heat-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 21.274);
+      tl.fromTo("#v-solution-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 29.894);
+      tl.fromTo("#airflow", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 37.914);
+      tl.fromTo("#v-layers-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 54.162);
+      tl.fromTo("#modular", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 62.782);
+      tl.fromTo("#v-assemble-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 89.750);
+      tl.fromTo("#v-result-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 98.250);
+      tl.fromTo("#v-result-1", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 102.065);
+      tl.fromTo("#v-energy-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 105.430);
+      tl.fromTo("#v-energy-1", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 108.921);
+      tl.fromTo("#uhi", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 111.962);
+      tl.fromTo("#v-case1-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 136.574);
+      tl.fromTo("#v-case1-1", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 140.185);
+      tl.fromTo("#v-case2-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 143.346);
+      tl.fromTo("#v-case2-1", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 145.569);
+      tl.fromTo("#v-case2-2", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 147.793);
+      tl.fromTo("#v-case3-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 149.566);
+      tl.fromTo("#v-case3-1", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 152.165);
+      tl.fromTo("#v-case3-2", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 154.765);
+      tl.fromTo("#card-app", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 156.914);
+      tl.fromTo("#card-team", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 163.854);
+      tl.fromTo("#v-outro-0", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 171.706);
+      tl.fromTo("#card-endcard", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 177.494);
+      tl.fromTo("#card-credits", {opacity: 0}, {opacity: 1, duration: 0.45, ease: "sine.inOut"}, 181.994);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

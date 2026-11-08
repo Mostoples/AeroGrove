@@ -1,0 +1,73 @@
+{
+ "clim_Tx_min": 30.89,
+ "clim_Tx_max": 32.78,
+ "clim_RH_min": 73.27,
+ "clim_RH_max": 84.06,
+ "clim_days": 8932,
+ "clim_years": [
+  2010,
+  2020
+ ],
+ "ref_case": {
+  "T": 33.0,
+  "RH": 60.0,
+  "Tw": 26.69,
+  "Tout": 28.65,
+  "dT": 4.35,
+  "RHout": 84.2,
+  "eps": 0.69
+ },
+ "diurnal": {
+  "month": "April",
+  "Tmax": 33.3,
+  "dT_peak": 5.14,
+  "dT_mean_day": 3.48,
+  "tsv_without_peak": 1.54,
+  "tsv_with_peak": 0.32,
+  "E_pv_kWh": 2.88,
+  "E_load_kWh": 0.77,
+  "water_L_day": 258.0,
+  "water_peak_Lh": 21.9,
+  "Q_peak_kW": 14.89,
+  "fan_mean_day": 22.0
+ },
+ "comfort": {
+  "model": "TSV = a + b*Ta + c*RH + d*ln(1+v)",
+  "a": -5.0657,
+  "b": 0.2025,
+  "c": -0.00139,
+  "d": -0.5032,
+  "r2": 0.254,
+  "n": 13483,
+  "neutral_temp_RH60_still_air": 25.7,
+  "n_used": 13483,
+  "dTSV_per_ms_at_1": 0.301
+ },
+ "scale12": {
+  "Q_kW": 25.2,
+  "P_el_W": 121.7,
+  "COP": 207.1,
+  "airflow_m3s": 4.8
+ },
+ "rls": {
+  "base": 0.665,
+  "detect_k": 203,
+  "delay_samples": 23,
+  "delay_s": 230
+ },
+ "ntu": {
+  "eps_tube": 0.06,
+  "ntu_tube": 0.062,
+  "eps_100_60": 0.75,
+  "ntu_100_60": 1.39,
+  "eps_100_30": 0.812,
+  "eps_40_60": 0.426,
+  "model_eps_60": 0.69,
+  "model_eps_30": 0.765
+ },
+ "rain": {
+  "mm_day": 7.78,
+  "mm_year": 2840,
+  "roof_L_day": 142
+ }
+}

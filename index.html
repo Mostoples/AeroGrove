@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AeroGrove — Eco-Modular Cooling Wall</title>
+<meta name="description" content="AeroGrove: Eco-Modular Cooling Wall with Bamboo-Terracotta Composite and Aromatic Herbs Mitigating Urban Heat Island Effects in Tropical Public Space.">
+<meta name="theme-color" content="#17694a">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="wind" data-intensity="1"></canvas>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><img class="brand-logo" src="assets/logo-mark.svg" alt="" height="40">AeroGrove</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#masalah">Masalah</a></li>
+    <li><a href="#lapisan">Lapisan</a></li>
+    <li><a href="#modular">Modular</a></li>
+    <li><a href="#uhi">Heat Island</a></li>
+    <li><a href="#tanaman">Tanaman</a></li>
+    <li><a href="#cara-kerja">Cara Kerja</a></li>
+    <li><a href="#simulasi">Simulasi</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="apps.html">AIoT Apps</a></li>
+    <li><a href="#tim">Tim</a></li>
+  </ul>
+  <div style="display:flex;gap:.5rem;align-items:center">
+    <a href="login.html" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><span class="btn-login-txt">Masuk</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main class="page" id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow reveal">Riset Teknologi Hijau · Surakarta 2026</span>
+        <h1 class="reveal d1">Udara sejuk dari <em>alam</em>, untuk ruang publik tropis.</h1>
+        <p class="subtitle reveal d2">AeroGrove: Eco-Modular Cooling Wall with Bamboo-Terracotta Composite and Aromatic Herbs Mitigating Urban Heat Island Effects in Tropical Public Space</p>
+        <p class="lead reveal d2">Dinding pendingin modular berlapis terakota–serabut kelapa, bambu, dan tanaman aromatik. Air mengalir seperti hujan, kipas bertenaga surya mendorong angin sepoi yang sejuk dan menenangkan.</p>
+        <div class="hero-ctas reveal d3">
+          <a href="login.html" class="btn btn-primary">Buka Web App <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#lapisan" class="btn btn-ghost">Lihat Lapisan</a>
+        </div>
+        <div class="hero-stats reveal d4">
+          <div><b data-count="5" data-suffix="">0</b><span>Tanaman aromatik</span></div>
+          <div><b data-count="4" data-suffix="">0</b><span>Lapisan modular</span></div>
+          <div><b data-count="100" data-suffix="%">0</b><span>Tenaga surya</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal d2">
+        <div class="hero-card" id="tilt">
+          <img src="assets/halte-modular.jpg" alt="Render 3D AeroGrove: atap panel surya di atas dinding 6 x 2 modul 1 x 1 m berisi tabung terakota bulat dan tanaman merambat, dengan bangku marmer">
+        </div>
+        <div class="float-chip chip-1"><i>💧</i><div>Tirai air<small>mengalir atas → bawah</small></div></div>
+        <div class="float-chip chip-2"><i>☀️</i><div>Panel surya + baterai<small>mandiri energi</small></div></div>
+        <div class="float-chip chip-3"><i>🌿</i><div>Aromaterapi pasif<small>lavender · peppermint</small></div></div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span></span>gulir</div>
+  </section>
+
+  <div class="breeze-strip"><div class="breeze-track">
+    <span>Terakota + serabut kelapa</span><span>Bambu lokal</span><span>Vertical farming</span><span>Tirai air hujan</span><span>Panel surya</span><span>Cahaya hangat</span>
+    <span>Terakota + serabut kelapa</span><span>Bambu lokal</span><span>Vertical farming</span><span>Tirai air hujan</span><span>Panel surya</span><span>Cahaya hangat</span>
+  </div></div>
+
+  <!-- PROBLEM -->
+  <section id="masalah">
+    <div class="wrap problem-grid">
+      <div>
+        <span class="eyebrow reveal">Urban Heat Island</span>
+        <h2 class="reveal d1">Kota makin panas, halte jadi tempat yang paling gerah.</h2>
+        <p class="lead reveal d2">Aspal, beton, dan minimnya vegetasi menyimpan panas sehingga suhu kota lebih tinggi daripada daerah sekitarnya. Orang yang menunggu bus di ruang terbuka paling merasakannya.</p>
+        <div class="facts">
+          <div class="fact reveal d2"><i>🏙️</i><div><b>Permukaan keras menyerap panas</b><br><span class="small">Beton dan aspal melepaskan panas kembali sampai malam hari.</span></div></div>
+          <div class="fact reveal d3"><i>❄️</i><div><b>AC tidak cocok untuk ruang terbuka</b><br><span class="small">Boros listrik dan membuang panas ke lingkungan.</span></div></div>
+          <div class="fact reveal d4"><i>🌱</i><div><b>Solusi pasif berbasis alam</b><br><span class="small">Pendinginan evaporatif + vegetasi, tanpa kompresor.</span></div></div>
+        </div>
+      </div>
+      <div class="thermo reveal d2" id="thermo">
+        <h3>Ilustrasi suhu di sekitar halte</h3>
+        <p class="small">Siang hari tropis · nilai ilustratif dari model simulasi</p>
+        <div class="thermo-row"><label>🔥 Aspal jalan</label><div class="bar"><i data-w="92" style="background:linear-gradient(90deg,#f6b26b,#e0533d)"></i></div><b>48°C</b></div>
+        <div class="thermo-row"><label>🧱 Halte biasa</label><div class="bar"><i data-w="72" style="background:linear-gradient(90deg,#f6d36b,#ef8a3d)"></i></div><b>35°C</b></div>
+        <div class="thermo-row"><label>🌿 Dekat AeroGrove</label><div class="bar"><i data-w="48" style="background:linear-gradient(90deg,var(--g300),var(--g600))"></i></div><b>~29°C</b></div>
+        <p class="small" style="margin-top:1rem">Angka AeroGrove adalah perkiraan pendinginan evaporatif pada RH ±60%. Nilai sebenarnya akan diukur dalam penelitian.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYERS -->
+  <section id="lapisan" class="layers">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Sistem Multi-Layer</span>
+        <h2 class="reveal d1">Empat lapisan, satu hembusan sejuk.</h2>
+        <p class="lead reveal d2">Klik lapisan untuk melihat fungsinya. Tekan "Urai" untuk memisahkan modul.</p>
+      </div>
+      <div class="layers-grid">
+        <div class="reveal">
+          <div class="stack" id="stack">
+            <div class="stack-inner" id="stackInner">
+              <div class="slab slab-fan" data-i="0" data-label="① Kipas surya"></div>
+              <div class="slab slab-terra" data-i="1" data-label="② Terakota + serabut kelapa"><div class="slab-water"></div></div>
+              <div class="slab slab-bamboo" data-i="2" data-label="③ Rangka bambu"></div>
+              <div class="slab slab-plant" data-i="3" data-label="④ Tanaman aromatik"></div>
+            </div>
+          </div>
+          <div class="stack-ctrl">
+            <button class="btn btn-ghost" id="explode">Urai Modul</button>
+            <button class="btn btn-ghost" id="rotate">Putar 3D</button>
+          </div>
+        </div>
+        <div class="layer-list">
+          <div class="layer-item reveal" data-i="0"><span class="layer-num" style="background:#8a9a93">1</span><div><h4>Kipas di bagian belakang</h4><p>Menarik udara panas dan mendorongnya melewati lapisan basah. Kecepatannya dapat diatur, dengan daya dari panel surya.</p></div></div>
+          <div class="layer-item reveal d1" data-i="1"><span class="layer-num" style="background:var(--terra)">2</span><div><h4>Tabung terakota + serabut kelapa</h4><p>Tabung horizontal dari komposit tanah liat dan serabut kelapa, lubang bulatnya menghadap depan. Tirai air mengalir dari atas ke bawah, menguap, dan menyerap panas udara yang melewati tabung.</p></div></div>
+          <div class="layer-item reveal d2" data-i="2"><span class="layer-num" style="background:#b8954a">3</span><div><h4>Rangka bambu</h4><p>Bingkai setiap kaset 1 × 1 m. Material lokal yang ringan dan terbarukan, dikunci antar-modul dengan baut sudut.</p></div></div>
+          <div class="layer-item reveal d3" data-i="3"><span class="layer-num" style="background:var(--g600)">4</span><div><h4>Vertical farming aromatik</h4><p>5 dari 9 tabung ditanami dengan pola yang sama di setiap modul, sehingga hijaunya merata: lavender, peppermint, serai, Boston fern, dan spider plant.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MODULAR -->
+  <section id="modular">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Konsep Modular</span>
+        <h2 class="reveal d1">Satu kaset 1 × 1 m, dipasang berulang.</h2>
+        <p class="lead reveal d2">Setiap modul berisi lapisan yang sama. Atur ukuran dinding dan lihat kebutuhan modulnya.</p>
+      </div>
+      <div class="mod-grid">
+        <div class="card reveal">
+          <div class="mod-wall" id="modWall" aria-label="Pratinjau susunan modul"></div>
+          <div class="range"><div class="range-head">Lebar dinding <b id="mwV">6 m</b></div><input type="range" id="mw" min="1" max="10" value="6"></div>
+          <div class="range"><div class="range-head">Tinggi dinding <b id="mhV">2 m</b></div><input type="range" id="mh" min="1" max="3" value="2"></div>
+          <div class="mod-presets">
+            <button class="btn btn-ghost" data-mp="6,2">🚏 Halte</button>
+            <button class="btn btn-ghost" data-mp="6,2">🌳 Taman</button>
+            <button class="btn btn-ghost" data-mp="5,2">🏫 Sekolah</button>
+          </div>
+        </div>
+        <div>
+          <div class="mod-stats">
+            <div><b id="msMod">12</b><span>modul 1 × 1 m</span></div>
+            <div><b id="msTube">108</b><span>tabung terakota</span></div>
+            <div><b id="msPlant">60</b><span>tabung bertanaman</span></div>
+            <div><b id="msFan">12</b><span>kipas DC</span></div>
+            <div><b id="msW">96 W</b><span>daya kipas (estimasi)</span></div>
+            <div><b id="msWater">36 L/j</b><span>sirkulasi air (estimasi)</span></div>
+          </div>
+          <div class="mod-points">
+            <div class="reveal"><i>1</i><div><b>Kaset standar</b><p>3 × 3 tabung terakota–serabut kelapa dalam bingkai bambu, lengkap dengan pipa tetes dan kipas DC sendiri.</p></div></div>
+            <div class="reveal d1"><i>2</i><div><b>Hijau merata</b><p>Pola tanam sama di setiap modul: 5 tabung bertanaman, 4 tabung terbuka untuk aliran udara.</p></div></div>
+            <div class="reveal d2"><i>3</i><div><b>Kunci baut sudut</b><p>Modul disambung dalam grid berapa pun (lebar × tinggi). Halte = 6 × 2 = 12 modul.</p></div></div>
+            <div class="reveal d3"><i>4</i><div><b>Utilitas colok</b><p>Saluran air bersama di atas dan jalur listrik DC 12 V dari atap surya dan baterai.</p></div></div>
+            <div class="reveal d4"><i>5</i><div><b>Mudah dirawat</b><p>Satu modul bisa dilepas untuk dibersihkan atau ditanam ulang tanpa membongkar dinding.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERBS -->
+  <section id="tanaman">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Lapisan Hidup</span>
+        <h2 class="reveal d1">Tanaman yang menyejukkan pikiran</h2>
+        <p class="lead reveal d2">Arahkan kursor (atau ketuk) kartu untuk melihat manfaat tiap tanaman.</p>
+      </div>
+      <div class="herb-grid" id="herbGrid"></div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="cara-kerja" class="flow">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal" style="background:rgba(255,255,255,.1);color:var(--g200)">Cara Kerja</span>
+        <h2 class="reveal d1">Dari sinar matahari menjadi angin sejuk</h2>
+        <p class="lead reveal d2">Seluruh siklus berjalan mandiri dengan energi surya.</p>
+      </div>
+      <div class="flow-steps">
+        <div class="step reveal"><div class="ico">☀️</div><h4>Panel surya</h4><p>Atap halte mengubah sinar matahari menjadi listrik.</p></div>
+        <div class="step reveal d1"><div class="ico">🔋</div><h4>Baterai</h4><p>Menyimpan energi agar sistem tetap jalan sore dan malam.</p></div>
+        <div class="step reveal d2"><div class="ico">🌧️</div><h4>Tirai air</h4><p>Pompa kecil mengalirkan air dari atas ke bawah modul.</p></div>
+        <div class="step reveal d3"><div class="ico">🌀</div><h4>Kipas</h4><p>Mendorong udara melewati terakota basah, bambu, dan tanaman.</p></div>
+        <div class="step reveal d4"><div class="ico">🍃</div><h4>Angin sejuk</h4><p>Udara keluar lebih dingin, lembap, dan beraroma herbal.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- UHI -->
+  <section id="uhi" class="uhi">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Strategi Urban Heat Island</span>
+        <h2 class="reveal d1">Bagaimana AeroGrove ikut mendinginkan kota</h2>
+        <p class="lead reveal d2">Bukan sekadar sejuk di satu titik: enam cara AeroGrove mengurangi panas kota.</p>
+      </div>
+      <div class="uhi-grid">
+        <div class="uhi-card reveal"><span>💧</span><h4>Pendinginan evaporatif</h4><p>Air yang menguap dari terakota berpori menyerap panas (sekitar 2,45 MJ per kg air), mendinginkan udara yang lewat.</p></div>
+        <div class="uhi-card reveal d1"><span>⛱️</span><h4>Naungan</h4><p>Atap surya menahan sinar matahari langsung ke orang dan trotoar, sehingga permukaan keras menyimpan lebih sedikit panas.</p></div>
+        <div class="uhi-card reveal d2"><span>🌿</span><h4>Evapotranspirasi & penghijauan</h4><p>Tanaman menambah efek sejuk lewat penguapan daun dan menutup permukaan keras yang menyerap panas.</p></div>
+        <div class="uhi-card reveal"><span>🚫</span><h4>Tanpa panas buangan</h4><p>Kipas DC tenaga surya, bukan AC. Tidak ada kompresor yang membuang panas ke jalan.</p></div>
+        <div class="uhi-card reveal d1"><span>🧱</span><h4>Material rendah karbon</h4><p>Terakota, serabut kelapa, dan bambu lokal menggantikan beton dan panel logam.</p></div>
+        <div class="uhi-card reveal d2"><span>🗺️</span><h4>Jaringan titik sejuk</h4><p>Dipasang berulang di halte, taman, dan sekolah, modul-modul membentuk banyak titik sejuk yang tersebar di kota.</p></div>
+      </div>
+      <p class="small center" style="margin-top:1.4rem;color:var(--g300)">Angka pendinginan adalah estimasi model yang dikalibrasi dengan data BMKG, Open-Meteo, dan ASHRAE; akan divalidasi lewat pengukuran lapangan.</p>
+    </div>
+  </section>
+
+  <!-- MINI SIMULATOR -->
+  <section id="simulasi">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Coba Sendiri</span>
+        <h2 class="reveal d1">Simulasi suhu keluaran</h2>
+        <p class="lead reveal d2">Model pendinginan evaporatif sederhana (suhu bola basah Stull, 2011). Geser nilainya dan rasakan anginnya.</p>
+      </div>
+      <div class="sim">
+        <div class="card reveal">
+          <div class="range"><div class="range-head">Suhu udara luar <b id="vT">34°C</b></div><input type="range" id="rT" min="26" max="42" step="0.5" value="34"></div>
+          <div class="range"><div class="range-head">Kelembapan relatif <b id="vRH">60%</b></div><input type="range" id="rRH" min="30" max="90" step="1" value="60"></div>
+          <div class="range"><div class="range-head">Kecepatan kipas <b id="vF">60%</b></div><input type="range" id="rF" min="10" max="100" step="1" value="60"></div>
+          <p class="small">Efektivitas lapisan basah diasumsikan 55–80% tergantung aliran udara. Ini hanya estimasi, bukan hasil uji.</p>
+        </div>
+        <div class="card sim-out reveal d1">
+          <span class="small">Perkiraan suhu udara keluar</span>
+          <div class="temp-big" id="outT">28.4<sup>°C</sup></div>
+          <div class="delta" id="outD">▼ 5.6°C lebih sejuk</div>
+          <div class="compare">
+            <div><b id="outWB">27.0°C</b>Suhu bola basah</div>
+            <div><b id="outRH">82%</b>RH keluaran</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- VIDEO -->
+  <section id="video" style="padding-top:40px">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Video</span>
+        <h2 class="reveal d1">Lihat AeroGrove bekerja</h2>
+        <p class="lead reveal d2">Showreel singkat dan company profile bernarasi (bahasa Inggris, dengan subtitle).</p>
+      </div>
+      <div class="video-grid">
+        <figure class="card reveal"><video controls preload="none" playsinline poster="assets/video/showreel.jpg" src="assets/video/showreel.mp4"></video><figcaption><b>Showreel</b> · 45 detik</figcaption></figure>
+        <figure class="card reveal d1"><video controls preload="none" playsinline poster="assets/video/profile.jpg" src="assets/video/profile.mp4"></video><figcaption><b>Company Profile</b> · 3 menit, narasi + subtitle</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="tim" style="padding-top:40px">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Tim Peneliti</span>
+        <h2 class="reveal d1">Di balik AeroGrove</h2>
+        <p class="lead reveal d2">Pelajar SMA Negeri 1 Surakarta dan SMA Negeri 7 Surakarta.</p>
+      </div>
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="cta reveal">
+      <h2>Pantau dan kendalikan modul AeroGrove</h2>
+      <p>Masuk ke web app untuk melihat dashboard, mengatur kipas dan tirai air, mensimulasikan pendinginan, dan mencatat hasil observasi.</p>
+      <div class="hero-ctas" style="justify-content:center">
+        <a href="login.html?mode=daftar" class="btn btn-ghost" style="color:var(--g800)">Daftar Akun</a>
+        <a href="login.html" class="btn btn-primary" style="background:var(--g400);color:var(--g900)">Masuk</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Tim AeroGrove · SMA Negeri 1 & SMA Negeri 7 Surakarta</footer>
+</main>
+
+<script src="js/wind.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

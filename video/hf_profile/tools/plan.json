@@ -1,0 +1,330 @@
+[
+ {
+  "id": "logo",
+  "kind": "video",
+  "vis": [
+   "LOGO_intro"
+  ],
+  "vos": [],
+  "kicker": null,
+  "start": 0.0,
+  "dur": 6.5
+ },
+ {
+  "id": "title",
+  "kind": "card",
+  "vis": "c_p_open.png",
+  "vos": [
+   [
+    "intro",
+    0.55
+   ]
+  ],
+  "kicker": null,
+  "start": 6.05,
+  "dur": 7.606
+ },
+ {
+  "id": "problem",
+  "kind": "video",
+  "vis": [
+   "A07_wide_bus"
+  ],
+  "vos": [
+   [
+    "problem",
+    0.55
+   ]
+  ],
+  "kicker": "The problem",
+  "start": 13.206,
+  "dur": 8.518
+ },
+ {
+  "id": "heat",
+  "kind": "video",
+  "vis": [
+   "A01_establish"
+  ],
+  "vos": [
+   [
+    "uhi",
+    0.55
+   ]
+  ],
+  "kicker": "Urban heat island",
+  "start": 21.274,
+  "dur": 9.07
+ },
+ {
+  "id": "solution",
+  "kind": "video",
+  "vis": [
+   "S01_turntable"
+  ],
+  "vos": [
+   [
+    "solution",
+    0.55
+   ]
+  ],
+  "kicker": "The solution",
+  "start": 29.894,
+  "dur": 8.47
+ },
+ {
+  "id": "airflow",
+  "kind": "comp",
+  "vis": "airflow",
+  "vos": [
+   [
+    "how1",
+    0.55
+   ],
+   [
+    "how2",
+    9.21
+   ]
+  ],
+  "kicker": null,
+  "start": 37.914,
+  "dur": 16.698
+ },
+ {
+  "id": "layers",
+  "kind": "video",
+  "vis": [
+   "S03_explode"
+  ],
+  "vos": [
+   [
+    "layers",
+    0.55
+   ]
+  ],
+  "kicker": "Four layers",
+  "start": 54.162,
+  "dur": 9.07
+ },
+ {
+  "id": "modular",
+  "kind": "comp",
+  "vis": "modular",
+  "vos": [
+   [
+    "mod1",
+    0.55
+   ],
+   [
+    "mod2",
+    5.7059999999999995
+   ],
+   [
+    "mod3",
+    14.654
+   ],
+   [
+    "mod4",
+    20.794
+   ]
+  ],
+  "kicker": null,
+  "start": 62.782,
+  "dur": 27.418
+ },
+ {
+  "id": "assemble",
+  "kind": "video",
+  "vis": [
+   "S04_modular"
+  ],
+  "vos": [
+   [
+    "assemble",
+    0.55
+   ]
+  ],
+  "kicker": "Modular assembly",
+  "start": 89.75,
+  "dur": 8.95
+ },
+ {
+  "id": "result",
+  "kind": "video",
+  "vis": [
+   "A05_airflow",
+   "A03_modules"
+  ],
+  "vos": [
+   [
+    "result",
+    0.55
+   ]
+  ],
+  "kicker": "The result",
+  "start": 98.25,
+  "dur": 7.63
+ },
+ {
+  "id": "energy",
+  "kind": "video",
+  "vis": [
+   "A06_roof",
+   "A04_backfan"
+  ],
+  "vos": [
+   [
+    "energy",
+    0.55
+   ]
+  ],
+  "kicker": "Solar powered",
+  "start": 105.43,
+  "dur": 6.982
+ },
+ {
+  "id": "uhi",
+  "kind": "comp",
+  "vis": "uhi",
+  "vos": [
+   [
+    "uhi0",
+    0.55
+   ],
+   [
+    "uhi1",
+    4.074
+   ],
+   [
+    "uhi2",
+    7.382
+   ],
+   [
+    "uhi3",
+    11.458
+   ],
+   [
+    "uhi4",
+    16.374
+   ]
+  ],
+  "kicker": null,
+  "start": 111.962,
+  "dur": 25.062
+ },
+ {
+  "id": "case1",
+  "kind": "video",
+  "vis": [
+   "A02_orbit",
+   "A08_people"
+  ],
+  "vos": [
+   [
+    "case1",
+    0.55
+   ]
+  ],
+  "kicker": "Case study 01 \u00b7 City bus stop",
+  "start": 136.574,
+  "dur": 7.222
+ },
+ {
+  "id": "case2",
+  "kind": "video",
+  "vis": [
+   "B01_establish",
+   "B02_walk",
+   "B04_detail"
+  ],
+  "vos": [
+   [
+    "case2",
+    0.55
+   ]
+  ],
+  "kicker": "Case study 02 \u00b7 City park",
+  "start": 143.346,
+  "dur": 6.67
+ },
+ {
+  "id": "case3",
+  "kind": "video",
+  "vis": [
+   "C01_establish",
+   "C02_corridor",
+   "C03_students"
+  ],
+  "vos": [
+   [
+    "case3",
+    0.55
+   ]
+  ],
+  "kicker": "Case study 03 \u00b7 School yard",
+  "start": 149.566,
+  "dur": 7.798
+ },
+ {
+  "id": "app",
+  "kind": "card",
+  "vis": "c_app.png",
+  "vos": [
+   [
+    "app",
+    0.55
+   ]
+  ],
+  "kicker": null,
+  "start": 156.914,
+  "dur": 7.39
+ },
+ {
+  "id": "team",
+  "kind": "card",
+  "vis": "c_team.png",
+  "vos": [
+   [
+    "team",
+    0.55
+   ]
+  ],
+  "kicker": null,
+  "start": 163.854,
+  "dur": 8.302
+ },
+ {
+  "id": "outro",
+  "kind": "video",
+  "vis": [
+   "S02_front"
+  ],
+  "vos": [
+   [
+    "outro",
+    0.55
+   ]
+  ],
+  "kicker": null,
+  "start": 171.706,
+  "dur": 6.238
+ },
+ {
+  "id": "endcard",
+  "kind": "card",
+  "vis": "c_p_end.png",
+  "vos": [],
+  "kicker": null,
+  "start": 177.494,
+  "dur": 4.95
+ },
+ {
+  "id": "credits",
+  "kind": "card",
+  "vis": "c_credit.png",
+  "vos": [],
+  "kicker": null,
+  "start": 181.994,
+  "dur": 5.45
+ }
+]

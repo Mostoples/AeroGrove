@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+ html,body{margin:0;background:var(--bg,transparent)}
+ #wrap{width:1536px;height:1024px;position:relative}
+ #mark{position:absolute;left:288px;top:70px;width:960px;height:560px}
+ #word{position:absolute;left:0;right:0;top:600px;text-align:center;font-family:"Playfair Display",serif;font-weight:700;font-size:200px;letter-spacing:-2px;line-height:1}
+ #word .a{color:var(--c1,#eef4e6)} #word .g{color:var(--c2,#e8a06a)}
+ #o{position:relative;display:inline-block}
+ #leaf{position:absolute;width:26%;left:38%;top:53%}
+ #tag{position:absolute;left:0;right:0;top:850px;display:flex;align-items:center;justify-content:center;gap:34px;font-family:"Playfair Display",serif;font-weight:600;font-size:40px;letter-spacing:12px;color:var(--c3,#d3e6c9)}
+ #tag i{display:block;width:120px;height:2px;background:var(--c4,#e8a06a);opacity:.7}
+</style></head><body>
+<div id="wrap">
+ <img id="mark" src="mark_dark.svg">
+ <div id="word"><span class="a">Aer<span id="o">o<svg id="leaf" viewBox="0 0 100 100"><path d="M 18 88 C 20 50 48 18 88 12 C 86 52 58 84 18 88 Z" fill="#6aa35a"/><path d="M 22 84 C 44 62 64 40 84 16" stroke="#f3ead2" stroke-width="4" fill="none"/></svg></span></span><span class="g">Grove</span></div>
+ <div id="tag"><i></i>BREATHE &nbsp;•&nbsp; COOL &nbsp;•&nbsp; THRIVE<i></i></div>
+</div>
+<script>document.fonts.ready.then(()=>document.body.dataset.ready=1)</script>
+</body></html>

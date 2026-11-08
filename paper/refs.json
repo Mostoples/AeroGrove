@@ -1,0 +1,1713 @@
+{
+ "oke1982": {
+  "key": "oke1982",
+  "match": 1.0,
+  "title": "The energetic basis of the urban heat island",
+  "authors": [
+   [
+    "Oke",
+    "T. R."
+   ]
+  ],
+  "journal": "Quarterly Journal of the Royal Meteorological Society",
+  "volume": "108",
+  "issue": "455",
+  "pages": "1-24",
+  "year": 1982,
+  "doi": "10.1002/qj.49710845502",
+  "type": "journal-article",
+  "publisher": "Wiley"
+ },
+ "santamouris2014": {
+  "key": "santamouris2014",
+  "match": 1.0,
+  "title": "Cooling the cities – A review of reflective and green roof mitigation technologies to fight heat island and improve comfort in urban environments",
+  "authors": [
+   [
+    "Santamouris",
+    "M."
+   ]
+  ],
+  "journal": "Solar Energy",
+  "volume": "103",
+  "issue": "",
+  "pages": "682-703",
+  "year": 2014,
+  "doi": "10.1016/j.solener.2012.07.003",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "santamouris2017": {
+  "key": "santamouris2017",
+  "match": 1.0,
+  "title": "Passive and active cooling for the outdoor built environment – Analysis and assessment of the cooling potential of mitigation technologies using performance data from 220 large scale projects",
+  "authors": [
+   [
+    "Santamouris",
+    "M."
+   ],
+   [
+    "Ding",
+    "L."
+   ],
+   [
+    "Fiorito",
+    "F."
+   ],
+   [
+    "Oldfield",
+    "P."
+   ],
+   [
+    "Osmond",
+    "Paul"
+   ],
+   [
+    "Paolini",
+    "R."
+   ],
+   [
+    "Prasad",
+    "D."
+   ],
+   [
+    "Synnefa",
+    "A."
+   ]
+  ],
+  "journal": "Solar Energy",
+  "volume": "154",
+  "issue": "",
+  "pages": "14-33",
+  "year": 2017,
+  "doi": "10.1016/j.solener.2016.12.006",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "stull2011": {
+  "key": "stull2011",
+  "match": 1.0,
+  "title": "Wet-Bulb Temperature from Relative Humidity and Air Temperature",
+  "authors": [
+   [
+    "Stull",
+    "Roland"
+   ]
+  ],
+  "journal": "Journal of Applied Meteorology and Climatology",
+  "volume": "50",
+  "issue": "11",
+  "pages": "2267-2269",
+  "year": 2011,
+  "doi": "10.1175/jamc-d-11-0143.1",
+  "type": "journal-article",
+  "publisher": "American Meteorological Society"
+ },
+ "camargo2005": {
+  "key": "camargo2005",
+  "match": 1.0,
+  "title": "Experimental performance of a direct evaporative cooler operating during summer in a Brazilian city",
+  "authors": [
+   [
+    "Camargo",
+    "José Rui"
+   ],
+   [
+    "Ebinuma",
+    "Carlos Daniel"
+   ],
+   [
+    "Silveira",
+    "José Luz"
+   ]
+  ],
+  "journal": "International Journal of Refrigeration",
+  "volume": "28",
+  "issue": "7",
+  "pages": "1124-1132",
+  "year": 2005,
+  "doi": "10.1016/j.ijrefrig.2004.12.011",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "amer2015": {
+  "key": "amer2015",
+  "match": 1.0,
+  "title": "A Review of Evaporative Cooling Technologies",
+  "authors": [
+   [
+    "",
+    ""
+   ],
+   [
+    "Amer",
+    "O."
+   ],
+   [
+    "Boukhanouf",
+    "R."
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "Ibrahim",
+    "H. G."
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  "journal": "International Journal of Environmental Science and Development",
+  "volume": "6",
+  "issue": "2",
+  "pages": "111-117",
+  "year": 2015,
+  "doi": "10.7763/ijesd.2015.v6.571",
+  "type": "journal-article",
+  "publisher": "EJournal Publishing"
+ },
+ "xuan2012": {
+  "key": "xuan2012",
+  "match": 1.0,
+  "title": "Research and application of evaporative cooling in China: A review (I) – Research",
+  "authors": [
+   [
+    "Xuan",
+    "Y.M."
+   ],
+   [
+    "Xiao",
+    "F."
+   ],
+   [
+    "Niu",
+    "X.F."
+   ],
+   [
+    "Huang",
+    "X."
+   ],
+   [
+    "Wang",
+    "S.W."
+   ]
+  ],
+  "journal": "Renewable and Sustainable Energy Reviews",
+  "volume": "16",
+  "issue": "5",
+  "pages": "3535-3546",
+  "year": 2012,
+  "doi": "10.1016/j.rser.2012.01.052",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "duan2012": {
+  "key": "duan2012",
+  "match": 1.0,
+  "title": "Indirect evaporative cooling: Past, present and future potentials",
+  "authors": [
+   [
+    "Duan",
+    "Zhiyin"
+   ],
+   [
+    "Zhan",
+    "Changhong"
+   ],
+   [
+    "Zhang",
+    "Xingxing"
+   ],
+   [
+    "Mustafa",
+    "Mahmud"
+   ],
+   [
+    "Zhao",
+    "Xudong"
+   ],
+   [
+    "Alimohammadisagvand",
+    "Behrang"
+   ],
+   [
+    "Hasan",
+    "Ala"
+   ]
+  ],
+  "journal": "Renewable and Sustainable Energy Reviews",
+  "volume": "16",
+  "issue": "9",
+  "pages": "6823-6850",
+  "year": 2012,
+  "doi": "10.1016/j.rser.2012.07.007",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "alsulaiman2002": {
+  "key": "alsulaiman2002",
+  "match": 1.0,
+  "title": "Evaluation of the performance of local fibers in evaporative cooling",
+  "authors": [
+   [
+    "Al-Sulaiman",
+    "Faleh"
+   ]
+  ],
+  "journal": "Energy Conversion and Management",
+  "volume": "43",
+  "issue": "16",
+  "pages": "2267-2273",
+  "year": 2002,
+  "doi": "10.1016/s0196-8904(01)00121-2",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "liao2002": {
+  "key": "liao2002",
+  "match": 1.0,
+  "title": "Wind tunnel modeling the system performance of alternative evaporative cooling pads in Taiwan region",
+  "authors": [
+   [
+    "Liao",
+    "Chung-Min"
+   ],
+   [
+    "Chiu",
+    "Kun-Hung"
+   ]
+  ],
+  "journal": "Building and Environment",
+  "volume": "37",
+  "issue": "2",
+  "pages": "177-187",
+  "year": 2002,
+  "doi": "10.1016/s0360-1323(00)00098-6",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "jain2007": {
+  "key": "jain2007",
+  "match": 1.0,
+  "title": "Development and testing of two-stage evaporative cooler",
+  "authors": [
+   [
+    "Jain",
+    "Dilip"
+   ]
+  ],
+  "journal": "Building and Environment",
+  "volume": "42",
+  "issue": "7",
+  "pages": "2549-2554",
+  "year": 2007,
+  "doi": "10.1016/j.buildenv.2006.07.034",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "rawangkul2008": {
+  "key": "rawangkul2008",
+  "match": 1.0,
+  "title": "Performance analysis of a new sustainable evaporative cooling pad made from coconut coir",
+  "authors": [
+   [
+    "Rawangkul",
+    "R."
+   ],
+   [
+    "Khedari",
+    "J."
+   ],
+   [
+    "Hirunlabh",
+    "J."
+   ],
+   [
+    "Zeghmati",
+    "B."
+   ]
+  ],
+  "journal": "International Journal of Sustainable Engineering",
+  "volume": "1",
+  "issue": "2",
+  "pages": "117-131",
+  "year": 2008,
+  "doi": "10.1080/19397030802326726",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited"
+ },
+ "perez2011": {
+  "key": "perez2011",
+  "match": 1.0,
+  "title": "Green vertical systems for buildings as passive systems for energy savings",
+  "authors": [
+   [
+    "Pérez",
+    "Gabriel"
+   ],
+   [
+    "Rincón",
+    "Lídia"
+   ],
+   [
+    "Vila",
+    "Anna"
+   ],
+   [
+    "González",
+    "Josep M."
+   ],
+   [
+    "Cabeza",
+    "Luisa F."
+   ]
+  ],
+  "journal": "Applied Energy",
+  "volume": "88",
+  "issue": "12",
+  "pages": "4854-4859",
+  "year": 2011,
+  "doi": "10.1016/j.apenergy.2011.06.032",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "alexandri2008": {
+  "key": "alexandri2008",
+  "match": 1.0,
+  "title": "Temperature decreases in an urban canyon due to green walls and green roofs in diverse climates",
+  "authors": [
+   [
+    "Alexandri",
+    "Eleftheria"
+   ],
+   [
+    "Jones",
+    "Phil"
+   ]
+  ],
+  "journal": "Building and Environment",
+  "volume": "43",
+  "issue": "4",
+  "pages": "480-493",
+  "year": 2008,
+  "doi": "10.1016/j.buildenv.2006.10.055",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "wong2010": {
+  "key": "wong2010",
+  "match": 1.0,
+  "title": "Thermal evaluation of vertical greenery systems for building walls",
+  "authors": [
+   [
+    "Wong",
+    "Nyuk Hien"
+   ],
+   [
+    "Kwang Tan",
+    "Alex Yong"
+   ],
+   [
+    "Chen",
+    "Yu"
+   ],
+   [
+    "Sekar",
+    "Kannagi"
+   ],
+   [
+    "Tan",
+    "Puay Yok"
+   ],
+   [
+    "Chan",
+    "Derek"
+   ],
+   [
+    "Chiang",
+    "Kelly"
+   ],
+   [
+    "Wong",
+    "Ngian Chung"
+   ]
+  ],
+  "journal": "Building and Environment",
+  "volume": "45",
+  "issue": "3",
+  "pages": "663-672",
+  "year": 2010,
+  "doi": "10.1016/j.buildenv.2009.08.005",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "bowler2010": {
+  "key": "bowler2010",
+  "match": 1.0,
+  "title": "Urban greening to cool towns and cities: A systematic review of the empirical evidence",
+  "authors": [
+   [
+    "Bowler",
+    "Diana E."
+   ],
+   [
+    "Buyung-Ali",
+    "Lisette"
+   ],
+   [
+    "Knight",
+    "Teri M."
+   ],
+   [
+    "Pullin",
+    "Andrew S."
+   ]
+  ],
+  "journal": "Landscape and Urban Planning",
+  "volume": "97",
+  "issue": "3",
+  "pages": "147-155",
+  "year": 2010,
+  "doi": "10.1016/j.landurbplan.2010.05.006",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "koc2018": {
+  "key": "koc2018",
+  "match": 1.0,
+  "title": "Evaluating the cooling effects of green infrastructure: A systematic review of methods, indicators and data sources",
+  "authors": [
+   [
+    "Bartesaghi Koc",
+    "Carlos"
+   ],
+   [
+    "Osmond",
+    "Paul"
+   ],
+   [
+    "Peters",
+    "Alan"
+   ]
+  ],
+  "journal": "Solar Energy",
+  "volume": "166",
+  "issue": "",
+  "pages": "486-508",
+  "year": 2018,
+  "doi": "10.1016/j.solener.2018.03.008",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "hoppe1999": {
+  "key": "hoppe1999",
+  "match": 0.99,
+  "title": "The physiological equivalent temperature - a universal index for the biometeorological assessment of the thermal environment",
+  "authors": [
+   [
+    "Höppe",
+    "P."
+   ]
+  ],
+  "journal": "International Journal of Biometeorology",
+  "volume": "43",
+  "issue": "2",
+  "pages": "71-75",
+  "year": 1999,
+  "doi": "10.1007/s004840050118",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "steadman1979": {
+  "key": "steadman1979",
+  "match": 1.0,
+  "title": "The Assessment of Sultriness. Part I: A Temperature-Humidity Index Based on Human Physiology and Clothing Science",
+  "authors": [
+   [
+    "Steadman",
+    "R. G."
+   ]
+  ],
+  "journal": "Journal of Applied Meteorology",
+  "volume": "18",
+  "issue": "7",
+  "pages": "861-873",
+  "year": 1979,
+  "doi": "10.1175/1520-0450(1979)018<0861:taospi>2.0.co;2",
+  "type": "journal-article",
+  "publisher": "American Meteorological Society"
+ },
+ "vanderlugt2006": {
+  "key": "vanderlugt2006",
+  "match": 1.0,
+  "title": "An environmental, economic and practical assessment of bamboo as a building material for supporting structures",
+  "authors": [
+   [
+    "van der Lugt",
+    "P."
+   ],
+   [
+    "van den Dobbelsteen",
+    "A.A.J.F."
+   ],
+   [
+    "Janssen",
+    "J.J.A."
+   ]
+  ],
+  "journal": "Construction and Building Materials",
+  "volume": "20",
+  "issue": "9",
+  "pages": "648-656",
+  "year": 2006,
+  "doi": "10.1016/j.conbuildmat.2005.02.023",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "koulivand2013": {
+  "key": "koulivand2013",
+  "match": 1.0,
+  "title": "Lavender and the Nervous System",
+  "authors": [
+   [
+    "Koulivand",
+    "Peir Hossein"
+   ],
+   [
+    "Khaleghi Ghadiri",
+    "Maryam"
+   ],
+   [
+    "Gorji",
+    "Ali"
+   ]
+  ],
+  "journal": "Evidence-Based Complementary and Alternative Medicine",
+  "volume": "2013",
+  "issue": "",
+  "pages": "1-10",
+  "year": 2013,
+  "doi": "10.1155/2013/681304",
+  "type": "journal-article",
+  "publisher": "Hindawi Limited"
+ },
+ "moss2008": {
+  "key": "moss2008",
+  "match": 1.0,
+  "title": "MODULATION OF COGNITIVE PERFORMANCE AND MOOD BY AROMAS OF PEPPERMINT AND YLANG-YLANG",
+  "authors": [
+   [
+    "MOSS",
+    "MARK"
+   ],
+   [
+    "HEWITT",
+    "STEVEN"
+   ],
+   [
+    "MOSS",
+    "LUCY"
+   ],
+   [
+    "WESNES",
+    "KEITH"
+   ]
+  ],
+  "journal": "International Journal of Neuroscience",
+  "volume": "118",
+  "issue": "1",
+  "pages": "59-77",
+  "year": 2008,
+  "doi": "10.1080/00207450601042094",
+  "type": "journal-article",
+  "publisher": "Informa UK Limited"
+ },
+ "cummings2020": {
+  "key": "cummings2020",
+  "match": 1.0,
+  "title": "Potted plants do not improve indoor air quality: a review and analysis of reported VOC removal efficiencies",
+  "authors": [
+   [
+    "Cummings",
+    "Bryan E."
+   ],
+   [
+    "Waring",
+    "Michael S."
+   ]
+  ],
+  "journal": "Journal of Exposure Science &amp; Environmental Epidemiology",
+  "volume": "30",
+  "issue": "2",
+  "pages": "253-261",
+  "year": 2019,
+  "doi": "10.1038/s41370-019-0175-9",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "skoplaki2009": {
+  "key": "skoplaki2009",
+  "match": 1.0,
+  "title": "On the temperature dependence of photovoltaic module electrical performance: A review of efficiency/power correlations",
+  "authors": [
+   [
+    "Skoplaki",
+    "E."
+   ],
+   [
+    "Palyvos",
+    "J.A."
+   ]
+  ],
+  "journal": "Solar Energy",
+  "volume": "83",
+  "issue": "5",
+  "pages": "614-624",
+  "year": 2009,
+  "doi": "10.1016/j.solener.2008.10.008",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "kumar2015": {
+  "key": "kumar2015",
+  "match": 1.0,
+  "title": "The rise of low-cost sensing for managing air pollution in cities",
+  "authors": [
+   [
+    "Kumar",
+    "Prashant"
+   ],
+   [
+    "Morawska",
+    "Lidia"
+   ],
+   [
+    "Martani",
+    "Claudio"
+   ],
+   [
+    "Biskos",
+    "George"
+   ],
+   [
+    "Neophytou",
+    "Marina"
+   ],
+   [
+    "Di Sabatino",
+    "Silvana"
+   ],
+   [
+    "Bell",
+    "Margaret"
+   ],
+   [
+    "Norford",
+    "Leslie"
+   ],
+   [
+    "Britter",
+    "Rex"
+   ]
+  ],
+  "journal": "Environment International",
+  "volume": "75",
+  "issue": "",
+  "pages": "199-205",
+  "year": 2015,
+  "doi": "10.1016/j.envint.2014.11.019",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "alduchov1996": {
+  "key": "alduchov1996",
+  "match": 1.0,
+  "title": "Improved Magnus Form Approximation of Saturation Vapor Pressure",
+  "authors": [
+   [
+    "Alduchov",
+    "Oleg A."
+   ],
+   [
+    "Eskridge",
+    "Robert E."
+   ]
+  ],
+  "journal": "Journal of Applied Meteorology",
+  "volume": "35",
+  "issue": "4",
+  "pages": "601-609",
+  "year": 1996,
+  "doi": "10.1175/1520-0450(1996)035<0601:imfaos>2.0.co;2",
+  "type": "journal-article",
+  "publisher": "American Meteorological Society"
+ },
+ "ulpiani2019": {
+  "key": "ulpiani2019",
+  "match": 1.0,
+  "title": "Water mist spray for outdoor cooling: A systematic review of technologies, methods and impacts",
+  "authors": [
+   [
+    "Ulpiani",
+    "Giulia"
+   ]
+  ],
+  "journal": "Applied Energy",
+  "volume": "254",
+  "issue": "",
+  "pages": "113647",
+  "year": 2019,
+  "doi": "10.1016/j.apenergy.2019.113647",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "basediya2013": {
+  "key": "basediya2013",
+  "match": 1.0,
+  "title": "Evaporative cooling system for storage of fruits and vegetables - a review",
+  "authors": [
+   [
+    "lal Basediya",
+    "Amrat"
+   ],
+   [
+    "Samuel",
+    "D. V. K."
+   ],
+   [
+    "Beera",
+    "Vimala"
+   ]
+  ],
+  "journal": "Journal of Food Science and Technology",
+  "volume": "50",
+  "issue": "3",
+  "pages": "429-442",
+  "year": 2011,
+  "doi": "10.1007/s13197-011-0311-6",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "lanza2021": {
+  "key": "lanza2021",
+  "match": 1.0,
+  "title": "Heat-Moderating Effects of Bus Stop Shelters and Tree Shade on Public Transport Ridership",
+  "authors": [
+   [
+    "Lanza",
+    "Kevin"
+   ],
+   [
+    "Durand",
+    "Casey P."
+   ]
+  ],
+  "journal": "International Journal of Environmental Research and Public Health",
+  "volume": "18",
+  "issue": "2",
+  "pages": "463",
+  "year": 2021,
+  "doi": "10.3390/ijerph18020463",
+  "type": "journal-article",
+  "publisher": "MDPI AG"
+ },
+ "fraser2017": {
+  "key": "fraser2017",
+  "match": 1.0,
+  "title": "Transit system design and vulnerability of riders to heat",
+  "authors": [
+   [
+    "Fraser",
+    "Andrew M."
+   ],
+   [
+    "Chester",
+    "Mikhail V."
+   ]
+  ],
+  "journal": "Journal of Transport &amp; Health",
+  "volume": "4",
+  "issue": "",
+  "pages": "216-225",
+  "year": 2017,
+  "doi": "10.1016/j.jth.2016.07.005",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "santamouris2015": {
+  "key": "santamouris2015",
+  "match": 1.0,
+  "title": "Regulating the damaged thermostat of the cities—Status, impacts and mitigation challenges",
+  "authors": [
+   [
+    "Santamouris",
+    "M."
+   ]
+  ],
+  "journal": "Energy and Buildings",
+  "volume": "91",
+  "issue": "",
+  "pages": "43-56",
+  "year": 2015,
+  "doi": "10.1016/j.enbuild.2015.01.027",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "gago2013": {
+  "key": "gago2013",
+  "match": 1.0,
+  "title": "The city and urban heat islands: A review of strategies to mitigate adverse effects",
+  "authors": [
+   [
+    "Gago",
+    "E.J."
+   ],
+   [
+    "Roldan",
+    "J."
+   ],
+   [
+    "Pacheco-Torres",
+    "R."
+   ],
+   [
+    "Ordóñez",
+    "J."
+   ]
+  ],
+  "journal": "Renewable and Sustainable Energy Reviews",
+  "volume": "25",
+  "issue": "",
+  "pages": "749-758",
+  "year": 2013,
+  "doi": "10.1016/j.rser.2013.05.057",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "manteghi2015": {
+  "key": "manteghi2015",
+  "match": 1.0,
+  "title": "Water Bodies an Urban Microclimate: A Review",
+  "authors": [
+   [
+    "Manteghi",
+    "Golnoosh"
+   ],
+   [
+    "Limit",
+    "Hasanuddin Bin"
+   ],
+   [
+    "Remaz",
+    "Dilshan"
+   ]
+  ],
+  "journal": "Modern Applied Science",
+  "volume": "9",
+  "issue": "6",
+  "pages": "",
+  "year": 2015,
+  "doi": "10.5539/mas.v9n6p1",
+  "type": "journal-article",
+  "publisher": "Canadian Center of Science and Education"
+ },
+ "nishimura1998": {
+  "key": "nishimura1998",
+  "match": 1.0,
+  "title": "NOVEL WATER FACILITIES FOR CREATION OF COMFORTABLE URBAN MICROMETEOROLOGY",
+  "authors": [
+   [
+    "Nishimura",
+    "Nobuya"
+   ],
+   [
+    "Nomura",
+    "Tomohiro"
+   ],
+   [
+    "Iyota",
+    "Hiroyuki"
+   ],
+   [
+    "Kimoto",
+    "Shinya"
+   ]
+  ],
+  "journal": "Solar Energy",
+  "volume": "64",
+  "issue": "4-6",
+  "pages": "197-207",
+  "year": 1998,
+  "doi": "10.1016/s0038-092x(98)00116-9",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "chandola2009": {
+  "key": "chandola2009",
+  "match": 0.77,
+  "title": "Anomaly detection",
+  "authors": [
+   [
+    "Chandola",
+    "Varun"
+   ],
+   [
+    "Banerjee",
+    "Arindam"
+   ],
+   [
+    "Kumar",
+    "Vipin"
+   ]
+  ],
+  "journal": "ACM Computing Surveys",
+  "volume": "41",
+  "issue": "3",
+  "pages": "1-58",
+  "year": 2009,
+  "doi": "10.1145/1541880.1541882",
+  "type": "journal-article",
+  "publisher": "Association for Computing Machinery (ACM)"
+ },
+ "gubbi2013": {
+  "key": "gubbi2013",
+  "match": 1.0,
+  "title": "Internet of Things (IoT): A vision, architectural elements, and future directions",
+  "authors": [
+   [
+    "Gubbi",
+    "Jayavardhana"
+   ],
+   [
+    "Buyya",
+    "Rajkumar"
+   ],
+   [
+    "Marusic",
+    "Slaven"
+   ],
+   [
+    "Palaniswami",
+    "Marimuthu"
+   ]
+  ],
+  "journal": "Future Generation Computer Systems",
+  "volume": "29",
+  "issue": "7",
+  "pages": "1645-1660",
+  "year": 2013,
+  "doi": "10.1016/j.future.2013.01.010",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "foldvary2018": {
+  "key": "foldvary2018",
+  "match": 1.0,
+  "title": "Development of the ASHRAE Global Thermal Comfort Database II",
+  "authors": [
+   [
+    "Földváry Ličina",
+    "Veronika"
+   ],
+   [
+    "Cheung",
+    "Toby"
+   ],
+   [
+    "Zhang",
+    "Hui"
+   ],
+   [
+    "de Dear",
+    "Richard"
+   ],
+   [
+    "Parkinson",
+    "Thomas"
+   ],
+   [
+    "Arens",
+    "Edward"
+   ],
+   [
+    "Chun",
+    "Chungyoon"
+   ],
+   [
+    "Schiavon",
+    "Stefano"
+   ],
+   [
+    "Luo",
+    "Maohui"
+   ],
+   [
+    "Brager",
+    "Gail"
+   ],
+   [
+    "Li",
+    "Peixian"
+   ],
+   [
+    "Kaam",
+    "Soazig"
+   ],
+   [
+    "Adebamowo",
+    "Michael A."
+   ],
+   [
+    "Andamon",
+    "Mary Myla"
+   ],
+   [
+    "Babich",
+    "Francesco"
+   ],
+   [
+    "Bouden",
+    "Chiheb"
+   ],
+   [
+    "Bukovianska",
+    "Hana"
+   ],
+   [
+    "Candido",
+    "Christhina"
+   ],
+   [
+    "Cao",
+    "Bin"
+   ],
+   [
+    "Carlucci",
+    "Salvatore"
+   ],
+   [
+    "Cheong",
+    "David K.W."
+   ],
+   [
+    "Choi",
+    "Joon-Ho"
+   ],
+   [
+    "Cook",
+    "Malcolm"
+   ],
+   [
+    "Cropper",
+    "Paul"
+   ],
+   [
+    "Deuble",
+    "Max"
+   ],
+   [
+    "Heidari",
+    "Shahin"
+   ],
+   [
+    "Indraganti",
+    "Madhavi"
+   ],
+   [
+    "Jin",
+    "Quan"
+   ],
+   [
+    "Kim",
+    "Hyojin"
+   ],
+   [
+    "Kim",
+    "Jungsoo"
+   ],
+   [
+    "Konis",
+    "Kyle"
+   ],
+   [
+    "Singh",
+    "Manoj K."
+   ],
+   [
+    "Kwok",
+    "Alison"
+   ],
+   [
+    "Lamberts",
+    "Roberto"
+   ],
+   [
+    "Loveday",
+    "Dennis"
+   ],
+   [
+    "Langevin",
+    "Jared"
+   ],
+   [
+    "Manu",
+    "Sanyogita"
+   ],
+   [
+    "Moosmann",
+    "Cornelia"
+   ],
+   [
+    "Nicol",
+    "Fergus"
+   ],
+   [
+    "Ooka",
+    "Ryozo"
+   ],
+   [
+    "Oseland",
+    "Nigel A."
+   ],
+   [
+    "Pagliano",
+    "Lorenzo"
+   ],
+   [
+    "Petráš",
+    "Dušan"
+   ],
+   [
+    "Rawal",
+    "Rajan"
+   ],
+   [
+    "Romero",
+    "Ramona"
+   ],
+   [
+    "Rijal",
+    "Hom Bahadur"
+   ],
+   [
+    "Sekhar",
+    "Chandra"
+   ],
+   [
+    "Schweiker",
+    "Marcel"
+   ],
+   [
+    "Tartarini",
+    "Federico"
+   ],
+   [
+    "Tanabe",
+    "Shin-ichi"
+   ],
+   [
+    "Tham",
+    "Kwok Wai"
+   ],
+   [
+    "Teli",
+    "Despoina"
+   ],
+   [
+    "Toftum",
+    "Jorn"
+   ],
+   [
+    "Toledo",
+    "Linda"
+   ],
+   [
+    "Tsuzuki",
+    "Kazuyo"
+   ],
+   [
+    "De Vecchi",
+    "Renata"
+   ],
+   [
+    "Wagner",
+    "Andreas"
+   ],
+   [
+    "Wang",
+    "Zhaojun"
+   ],
+   [
+    "Wallbaum",
+    "Holger"
+   ],
+   [
+    "Webb",
+    "Lynda"
+   ],
+   [
+    "Yang",
+    "Liu"
+   ],
+   [
+    "Zhu",
+    "Yingxin"
+   ],
+   [
+    "Zhai",
+    "Yongchao"
+   ],
+   [
+    "Zhang",
+    "Yufeng"
+   ],
+   [
+    "Zhou",
+    "Xiang"
+   ]
+  ],
+  "journal": "Building and Environment",
+  "volume": "142",
+  "issue": "",
+  "pages": "502-512",
+  "year": 2018,
+  "doi": "10.1016/j.buildenv.2018.06.022",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "mora2017": {
+  "key": "mora2017",
+  "match": 1.0,
+  "title": "Global risk of deadly heat",
+  "authors": [
+   [
+    "Mora",
+    "Camilo"
+   ],
+   [
+    "Dousset",
+    "Bénédicte"
+   ],
+   [
+    "Caldwell",
+    "Iain R."
+   ],
+   [
+    "Powell",
+    "Farrah E."
+   ],
+   [
+    "Geronimo",
+    "Rollan C."
+   ],
+   [
+    "Bielecki",
+    "Coral R."
+   ],
+   [
+    "Counsell",
+    "Chelsie W. W."
+   ],
+   [
+    "Dietrich",
+    "Bonnie S."
+   ],
+   [
+    "Johnston",
+    "Emily T."
+   ],
+   [
+    "Louis",
+    "Leo V."
+   ],
+   [
+    "Lucas",
+    "Matthew P."
+   ],
+   [
+    "McKenzie",
+    "Marie M."
+   ],
+   [
+    "Shea",
+    "Alessandra G."
+   ],
+   [
+    "Tseng",
+    "Han"
+   ],
+   [
+    "Giambelluca",
+    "Thomas W."
+   ],
+   [
+    "Leon",
+    "Lisa R."
+   ],
+   [
+    "Hawkins",
+    "Ed"
+   ],
+   [
+    "Trauernicht",
+    "Clay"
+   ]
+  ],
+  "journal": "Nature Climate Change",
+  "volume": "7",
+  "issue": "7",
+  "pages": "501-506",
+  "year": 2017,
+  "doi": "10.1038/nclimate3322",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "sharma2015": {
+  "key": "sharma2015",
+  "match": 1.0,
+  "title": "Engineered bamboo for structural applications",
+  "authors": [
+   [
+    "Sharma",
+    "Bhavna"
+   ],
+   [
+    "Gatóo",
+    "Ana"
+   ],
+   [
+    "Bock",
+    "Maximilian"
+   ],
+   [
+    "Ramage",
+    "Michael"
+   ]
+  ],
+  "journal": "Construction and Building Materials",
+  "volume": "81",
+  "issue": "",
+  "pages": "66-73",
+  "year": 2015,
+  "doi": "10.1016/j.conbuildmat.2015.01.077",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "ceramic_tube2017": {
+  "key": "ceramic_tube2017",
+  "match": 1.0,
+  "title": "Experimental research on a novel porous ceramic tube type indirect evaporative cooler",
+  "authors": [
+   [
+    "Wang",
+    "Fenghao"
+   ],
+   [
+    "Sun",
+    "Tiezhu"
+   ],
+   [
+    "Huang",
+    "Xiang"
+   ],
+   [
+    "Chen",
+    "Yi"
+   ],
+   [
+    "Yang",
+    "Hongxing"
+   ]
+  ],
+  "journal": "Applied Thermal Engineering",
+  "volume": "125",
+  "issue": "",
+  "pages": "1191-1199",
+  "year": 2017,
+  "doi": "10.1016/j.applthermaleng.2017.07.111",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "clay_tile2017": {
+  "key": "clay_tile2017",
+  "match": 1.0,
+  "title": "Hydrological properties and solar evaporative cooling performance of porous clay tiles",
+  "authors": [
+   [
+    "Zhang",
+    "Yu"
+   ],
+   [
+    "Zhang",
+    "Lei"
+   ],
+   [
+    "Pan",
+    "Zhenhao"
+   ],
+   [
+    "Meng",
+    "Qinglin"
+   ],
+   [
+    "Feng",
+    "Yanshan"
+   ],
+   [
+    "Chen",
+    "Yuanrui"
+   ]
+  ],
+  "journal": "Construction and Building Materials",
+  "volume": "151",
+  "issue": "",
+  "pages": "9-17",
+  "year": 2017,
+  "doi": "10.1016/j.conbuildmat.2017.06.059",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "terracotta2025": {
+  "key": "terracotta2025",
+  "match": 1.0,
+  "title": "A comprehensive analytical model for assessing parameters affecting terracotta tubular direct evaporative cooling systems",
+  "authors": [
+   [
+    "Windnigda",
+    "Zoungrana"
+   ],
+   [
+    "Makinta",
+    "Boukar"
+   ],
+   [
+    "Ousmane",
+    "Coulibaly"
+   ],
+   [
+    "Christian",
+    "Tubreoumya Guy"
+   ],
+   [
+    "Antoine",
+    "Bere"
+   ]
+  ],
+  "journal": "Applied Thermal Engineering",
+  "volume": "267",
+  "issue": "",
+  "pages": "125815",
+  "year": 2025,
+  "doi": "10.1016/j.applthermaleng.2025.125815",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "uhi_surabaya2016": {
+  "key": "uhi_surabaya2016",
+  "match": 1.0,
+  "title": "Factors influencing urban heat island in Surabaya, Indonesia",
+  "authors": [
+   [
+    "Kurniati",
+    "Ayu Candra"
+   ],
+   [
+    "Nitivattananon",
+    "Vilas"
+   ]
+  ],
+  "journal": "Sustainable Cities and Society",
+  "volume": "27",
+  "issue": "",
+  "pages": "99-105",
+  "year": 2016,
+  "doi": "10.1016/j.scs.2016.07.006",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "uhi_review_id2021": {
+  "key": "uhi_review_id2021",
+  "match": 1.0,
+  "title": "A Review of How Building Mitigates the Urban Heat Island in Indonesia and Tropical Cities",
+  "authors": [
+   [
+    "Sari",
+    "Dany Perwita"
+   ]
+  ],
+  "journal": "Earth",
+  "volume": "2",
+  "issue": "3",
+  "pages": "653-666",
+  "year": 2021,
+  "doi": "10.3390/earth2030038",
+  "type": "journal-article",
+  "publisher": "MDPI AG"
+ },
+ "surakarta_lst2025": {
+  "key": "surakarta_lst2025",
+  "match": 1.0,
+  "title": "Urban-rural gradient analysis of land surface temperature and land cover in Surakarta City and its surrounding areas using Landsat 8 Imagery",
+  "authors": [
+   [
+    "Hadibasyir",
+    "Hamim Zaky"
+   ],
+   [
+    "Firdaus",
+    "Nada Salsabila"
+   ],
+   [
+    "Sunariya",
+    "M. Iqbal Taufiqurrahman"
+   ]
+  ],
+  "journal": "E3S Web of Conferences",
+  "volume": "682",
+  "issue": "",
+  "pages": "02002",
+  "year": 2025,
+  "doi": "10.1051/e3sconf/202568202002",
+  "type": "journal-article",
+  "publisher": "EDP Sciences"
+ },
+ "vgs_mrt2014": {
+  "key": "vgs_mrt2014",
+  "match": 1.0,
+  "title": "Effects of vertical greenery on mean radiant temperature in the tropical urban environment",
+  "authors": [
+   [
+    "Tan",
+    "Chun Liang"
+   ],
+   [
+    "Wong",
+    "Nyuk Hien"
+   ],
+   [
+    "Jusuf",
+    "Steve Kardinal"
+   ]
+  ],
+  "journal": "Landscape and Urban Planning",
+  "volume": "127",
+  "issue": "",
+  "pages": "52-64",
+  "year": 2014,
+  "doi": "10.1016/j.landurbplan.2014.04.005",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "shelter_cooling2026": {
+  "key": "shelter_cooling2026",
+  "match": 1.0,
+  "title": "Community-based solar-powered and open-air cooling shelter for urban heat mitigation",
+  "authors": [
+   [
+    "Bae",
+    "Ji Yoon"
+   ],
+   [
+    "Teitelbaum",
+    "Eric"
+   ],
+   [
+    "Jacoby",
+    "Sara F."
+   ],
+   [
+    "Aviv",
+    "Dorit"
+   ]
+  ],
+  "journal": "Sustainable Cities and Society",
+  "volume": "137",
+  "issue": "",
+  "pages": "107153",
+  "year": 2026,
+  "doi": "10.1016/j.scs.2026.107153",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "mist_hothumid2026": {
+  "key": "mist_hothumid2026",
+  "match": 1.0,
+  "title": "Evaporative cooling mist-spray system to enhance thermal comfort in urban outdoor premises",
+  "authors": [
+   [
+    "Li",
+    "Shan"
+   ],
+   [
+    "Lai",
+    "Lipan"
+   ],
+   [
+    "Wang",
+    "Cong"
+   ],
+   [
+    "Yao",
+    "Chengqin"
+   ],
+   [
+    "Wang",
+    "Jiashuo"
+   ],
+   [
+    "Wang",
+    "Junsong"
+   ],
+   [
+    "Mao",
+    "Huijun"
+   ],
+   [
+    "Santamouris",
+    "Matthaios"
+   ]
+  ],
+  "journal": "Energy and Buildings",
+  "volume": "352",
+  "issue": "",
+  "pages": "116834",
+  "year": 2026,
+  "doi": "10.1016/j.enbuild.2025.116834",
+  "type": "journal-article",
+  "publisher": "Elsevier BV"
+ },
+ "bamboo_k2019": {
+  "key": "bamboo_k2019",
+  "match": 1.0,
+  "title": "Mapping thermal conductivity across bamboo cell walls with scanning thermal microscopy",
+  "authors": [
+   [
+    "Shah",
+    "Darshil U."
+   ],
+   [
+    "Konnerth",
+    "Johannes"
+   ],
+   [
+    "Ramage",
+    "Michael H."
+   ],
+   [
+    "Gusenbauer",
+    "Claudia"
+   ]
+  ],
+  "journal": "Scientific Reports",
+  "volume": "9",
+  "issue": "1",
+  "pages": "16667",
+  "year": 2019,
+  "doi": "10.1038/s41598-019-53079-4",
+  "type": "journal-article",
+  "publisher": "Springer Science and Business Media LLC"
+ }
+}

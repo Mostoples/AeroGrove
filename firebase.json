@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "database.rules.json", ".firebaserc", "**/.*", "video/**", "blender/**", "data/**", "calibration/**", "brand/**", "surat/**", "paper/**", "deck/**", "print/**", "firmware/**", "**/*.py", "README.md", "**/node_modules/**"],
+    "cleanUrls": true,
+    "headers": [{ "source": "**/*.@(png|jpg|mp4)", "headers": [{ "key": "Cache-Control", "value": "max-age=86400" }] }]
+  },
+  "database": { "rules": "database.rules.json" }
+}

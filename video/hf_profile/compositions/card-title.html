@@ -1,0 +1,11 @@
+<template>
+  <style>#root { position: absolute; inset: 0; overflow: hidden; background: #0b3d2a; } #root img { width: 1920px; height: 1080px; display: block; }</style>
+  <div id="root" data-composition-id="card-title" data-width="1920" data-height="1080">
+    <img id="card-title-img" src="assets/cards/c_p_open.png" alt="" data-layout-allow-overflow>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#card-title-img", {scale: 1.0}, {scale: 1.045, duration: 7.606, ease: "none"}, 0);
+    window.__timelines["card-title"] = tl;
+  </script>
+</template>

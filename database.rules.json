@@ -1,0 +1,44 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "logs": {
+          "$id": {
+            ".validate": "newData.hasChildren(['inT','outT','at']) && newData.child('inT').isNumber() && newData.child('outT').isNumber()",
+            "loc": {
+              ".validate": "newData.isString() && newData.val().length <= 120"
+            },
+            "note": {
+              ".validate": "newData.isString() && newData.val().length <= 500"
+            }
+          }
+        }
+      }
+    },
+    "fleet": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "history": {
+          "$dev": {
+            ".indexOn": [
+              "ts"
+            ]
+          }
+        },
+        "latest": {
+          "$dev": {
+            ".validate": "newData.hasChildren(['ts','tIn','tOut']) && newData.child('tIn').isNumber() && newData.child('tOut').isNumber()"
+          }
+        },
+        "devices": {
+          "$dev": {
+            ".validate": "$dev.matches(/^[a-z0-9-]{3,32}$/) && newData.hasChildren(['name','type','modules'])"
+          }
+        }
+      }
+    }
+  }
+}

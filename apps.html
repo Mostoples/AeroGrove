@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIoT Console · AeroGrove</title>
+<meta name="theme-color" content="#17694a">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/apps.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body class="apps">
+<div class="loader" id="loader"><div class="leaf-spin"></div></div>
+<canvas id="wind" data-intensity=".3"></canvas>
+
+<header class="ax-top page">
+  <a href="index.html" class="brand"><img class="brand-logo" src="assets/logo-mark.svg" alt="" height="40">AeroGrove <span class="ax-badge">AIoT</span></a>
+  <nav class="ax-tabs" id="tabs">
+    <button class="active" data-v="overview">Ringkasan</button>
+    <button data-v="twin">Digital Twin 3D</button>
+    <button data-v="ai">AI Insight</button>
+    <button data-v="devices">Perangkat</button>
+  </nav>
+  <div class="ax-right">
+    <label class="ax-sim" title="Perangkat virtual untuk uji coba tanpa hardware"><input type="checkbox" id="simToggle" checked><span></span>Simulator</label>
+    <span class="pill"><span class="dot" id="connDot"></span><span id="connTxt">Menghubungkan…</span></span>
+    <a href="app.html" class="btn btn-ghost ax-small">Dashboard</a>
+    <button class="ax-user" id="logout" title="Keluar"><span id="uAv">AG</span></button>
+  </div>
+</header>
+
+<main class="ax-main page">
+  <!-- ============ RINGKASAN ============ -->
+  <section class="ax-view active" id="v-overview">
+    <div class="ax-hero">
+      <div class="ax-hero-text">
+        <span class="eyebrow">AeroGrove Fleet · Surakarta</span>
+        <h1>Setiap modul terhubung,<br><em>setiap hembusan terukur.</em></h1>
+        <p class="lead">Sensor ESP32 di setiap dinding AeroGrove mengirim suhu, kelembapan, air, kipas, dan energi surya ke cloud. AI memprediksi kenyamanan, mendeteksi gangguan, dan mengatur kipas serta pompa secara otomatis.</p>
+        <div class="ax-kpis" id="kpis">
+          <div><b id="kOnline">–</b><span>perangkat online</span></div>
+          <div><b id="kDT">–</b><span>rata-rata ΔT</span></div>
+          <div><b id="kSolar">–</b><span>daya surya kini</span></div>
+          <div><b id="kAlerts">–</b><span>peringatan aktif</span></div>
+        </div>
+      </div>
+      <div class="ax-hero-3d">
+        <model-viewer id="heroModel" src="assets/3d/shelter.glb" alt="Model 3D halte AeroGrove" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="12deg"
+          camera-orbit="35deg 72deg 10m" camera-target="0m 1.5m 0m" min-camera-orbit="auto auto 5m" max-camera-orbit="auto auto 14m" field-of-view="30deg" exposure="1.05" shadow-intensity="0.9" shadow-softness="1"
+          environment-image="neutral" interaction-prompt="none" autoplay poster="assets/3d/icon_shelter.png">
+          <button class="hs" slot="hotspot-in" data-position="-3.05 1.75 0.75" data-normal="0 0 1"><i></i><span id="hsIn">Intake –</span></button>
+          <button class="hs cool" slot="hotspot-out" data-position="3.05 1.75 0.75" data-normal="0 0 1"><i></i><span id="hsOut">Outlet –</span></button>
+          <button class="hs solar" slot="hotspot-sun" data-position="0 3.3 -0.3" data-normal="0 1 0"><i></i><span id="hsSun">Surya –</span></button>
+        </model-viewer>
+        <div class="ax-hero-cap" id="heroCap">Halte Slamet Riyadi · live</div>
+      </div>
+    </div>
+
+    <div class="ax-grid ax-g3">
+      <div class="ax-card ax-span2">
+        <div class="ax-head"><div><h3>Peta armada</h3><p class="sub">Lokasi pilot (rencana) · klik penanda untuk memilih perangkat</p></div></div>
+        <div id="map" class="ax-map"></div>
+      </div>
+      <div class="ax-card">
+        <div class="ax-head"><div><h3>Perangkat</h3><p class="sub" id="fleetSub">–</p></div></div>
+        <div class="ax-fleet" id="fleet"></div>
+      </div>
+    </div>
+
+    <div class="ax-grid ax-g3">
+      <div class="ax-card ax-span2">
+        <div class="ax-head">
+          <div><h3>Telemetri <span id="telDev" class="ax-mono"></span></h3><p class="sub">Suhu intake vs outlet · kelembapan · putaran kipas</p></div>
+          <div class="legend"><span><i style="background:#ef8a3d"></i>Intake</span><span><i style="background:#2fa873"></i>Outlet</span><span><i style="background:#5fb7d6"></i>RH out</span><span><i style="background:#b9622d;opacity:.5"></i>Prediksi AI</span></div>
+        </div>
+        <canvas id="telChart" class="ax-chart"></canvas>
+      </div>
+      <div class="ax-card">
+        <div class="ax-head"><div><h3>Peringatan</h3><p class="sub">Deteksi anomali otomatis</p></div></div>
+        <div class="ax-alerts" id="alerts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DIGITAL TWIN ============ -->
+  <section class="ax-view" id="v-twin">
+    <div class="ax-grid ax-twin">
+      <div class="ax-card ax-twin-view">
+        <div class="ax-seg" id="modelSeg">
+          <button class="active" data-m="cassette">Kaset 1×1 m</button><button data-m="shelter">Halte 6×2</button><button data-m="node">Sensor node</button>
+        </div>
+        <model-viewer id="twin" src="assets/3d/cassette.glb" alt="Digital twin AeroGrove" camera-controls autoplay environment-image="neutral" shadow-intensity="1"
+          exposure="1.05" camera-orbit="-30deg 75deg 2.8m" camera-target="0m 0.5m 0m" field-of-view="32deg" interaction-prompt="none" poster="assets/3d/icon_cassette.png">
+          <button class="hs" slot="hotspot-tube" data-position="0 0.5 0.16" data-normal="0 0 1" data-m="cassette"><i></i><span id="tTube">Tabung –</span></button>
+          <button class="hs cool" slot="hotspot-fan" data-position="0 0.5 -0.34" data-normal="0 0 -1" data-m="cassette"><i></i><span id="tFan">Kipas –</span></button>
+          <button class="hs water" slot="hotspot-drip" data-position="0 1.03 -0.18" data-normal="0 1 0" data-m="cassette"><i></i><span id="tDrip">Air –</span></button>
+          <button class="hs" slot="hotspot-plant" data-position="0.33 0.18 0.24" data-normal="0 0 1" data-m="cassette"><i></i><span id="tPlant">Tanaman</span></button>
+        </model-viewer>
+        <div class="ax-twin-tools" id="layerTools">
+          <span>Lapisan:</span>
+          <label><input type="checkbox" data-mat="Leaf,LeafLight,Lavender" checked>Tanaman</label>
+          <label><input type="checkbox" data-mat="Terracotta,TerracottaInner" checked>Tabung terakota</label>
+          <label><input type="checkbox" data-mat="Bamboo,BambooNode" checked>Bambu</label>
+          <label><input type="checkbox" data-mat="Water,Aluminium" checked>Air</label>
+          <label><input type="checkbox" data-mat="FanBlade,MetalDark" checked>Kipas</label>
+        </div>
+      </div>
+      <div class="ax-side">
+        <div class="ax-card">
+          <h3>Kondisi modul</h3><p class="sub" id="twinDev">–</p>
+          <div class="ax-mini" id="twinStats"></div>
+        </div>
+        <div class="ax-card">
+          <h3>Kendali</h3><p class="sub">Perintah dikirim ke perangkat lewat Firebase</p>
+          <div class="seg" id="cmdMode"><button data-m="ai" class="active">🤖 AI Auto</button><button data-m="manual">Manual</button><button data-m="eco">Eko</button></div>
+          <div class="range"><div class="range-head">Kipas <b id="cmdFanV">60%</b></div><input type="range" id="cmdFan" min="0" max="100" value="60"></div>
+          <div class="ctrl"><div><b>Pompa tirai air</b></div><label class="switch"><input type="checkbox" id="cmdPump" checked><span></span></label></div>
+          <div class="ctrl"><div><b>Lampu warm light</b></div><label class="switch"><input type="checkbox" id="cmdLight"><span></span></label></div>
+          <p class="small" id="cmdAck">–</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AI INSIGHT ============ -->
+  <section class="ax-view" id="v-ai">
+    <div class="ax-grid ax-g3">
+      <div class="ax-card ax-ai-score">
+        <h3>Skor kenyamanan</h3><p class="sub">Prediksi sensasi termal (ASHRAE, iklim tropis)</p>
+        <div class="ax-ring" id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="ringFg"/></svg><b id="ringV">–</b><small id="ringL">–</small></div>
+        <div class="ax-mini" id="aiComfort"></div>
+      </div>
+      <div class="ax-card ax-span2">
+        <div class="ax-head"><div><h3>Keputusan AI</h3><p class="sub">Kebijakan kontrol otomatis · diperbarui tiap siklus telemetri</p></div><span class="badge" id="aiModeBadge">AI Auto</span></div>
+        <div class="ax-decision" id="aiDecision"></div>
+      </div>
+    </div>
+    <div class="ax-grid ax-g2">
+      <div class="ax-card">
+        <div class="ax-head"><div><h3>Model pembelajaran efektivitas</h3><p class="sub">Recursive least squares · efektivitas lapisan basah dipelajari dari data tiap perangkat</p></div></div>
+        <canvas id="effChart" class="ax-chart small"></canvas>
+        <div class="ax-mini" id="effStats"></div>
+      </div>
+      <div class="ax-card">
+        <div class="ax-head"><div><h3>Rencana 24 jam</h3><p class="sub">Prakiraan iklim BMKG + surya → jadwal kipas & pompa</p></div></div>
+        <canvas id="planChart" class="ax-chart small"></canvas>
+        <p class="small">Garis: suhu udara prakiraan. Batang: kipas terjadwal. Area: daya surya.</p>
+      </div>
+    </div>
+    <div class="ax-card">
+      <div class="ax-head"><div><h3>Uji deteksi anomali</h3><p class="sub">Suntikkan gangguan ke perangkat virtual dan lihat AI mendeteksinya</p></div></div>
+      <div class="ax-faults">
+        <button class="btn btn-ghost" data-fault="clog">🧱 Tabung kering/tersumbat</button>
+        <button class="btn btn-ghost" data-fault="water">💧 Air tangki menipis</button>
+        <button class="btn btn-ghost" data-fault="fan">🌀 Kipas macet</button>
+        <button class="btn btn-ghost" data-fault="none">✅ Pulihkan normal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERANGKAT ============ -->
+  <section class="ax-view" id="v-devices">
+    <div class="ax-grid ax-g2">
+      <div class="ax-card">
+        <h3>Tambah perangkat</h3><p class="sub">Daftarkan sensor node baru ke armada</p>
+        <form id="addForm">
+          <div class="field"><label>ID perangkat</label><input id="fId" placeholder="ag-halte-02" pattern="[a-z0-9-]{3,32}" required></div>
+          <div class="field"><label>Nama lokasi</label><input id="fName" placeholder="Halte Gladak" required></div>
+          <div class="grid g2" style="gap:.6rem">
+            <div class="field"><label>Jenis</label><select id="fType"><option value="halte">Halte</option><option value="taman">Taman</option><option value="sekolah">Sekolah</option></select></div>
+            <div class="field"><label>Jumlah modul</label><input id="fMods" type="number" min="1" max="60" value="12"></div>
+          </div>
+          <div class="grid g2" style="gap:.6rem">
+            <div class="field"><label>Lintang</label><input id="fLat" type="number" step="any" value="-7.5695"></div>
+            <div class="field"><label>Bujur</label><input id="fLng" type="number" step="any" value="110.8250"></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">Daftarkan perangkat</button>
+        </form>
+      </div>
+      <div class="ax-card">
+        <h3>Hubungkan hardware</h3><p class="sub">ESP32 + SHT31 (intake & outlet) + sensor level air + INA219 + kipas PWM</p>
+        <ol class="ax-steps">
+          <li>Unduh firmware <a class="link" href="firmware/aerogrove_node.ino" download>aerogrove_node.ino</a> (Arduino IDE, board ESP32).</li>
+          <li>Isi Wi-Fi, email &amp; kata sandi akun AeroGrove, dan <b>ID perangkat</b> di bagian konfigurasi.</li>
+          <li>Perangkat menulis ke jalur Firebase berikut, lalu muncul otomatis di konsol:</li>
+        </ol>
+        <pre class="ax-code" id="pathDoc">fleet/&lt;uid&gt;/latest/&lt;deviceId&gt;
+fleet/&lt;uid&gt;/history/&lt;deviceId&gt;/&lt;push&gt;
+fleet/&lt;uid&gt;/cmd/&lt;deviceId&gt;   ← perintah dari konsol</pre>
+        <p class="small">Selama hardware belum terpasang, nyalakan <b>Simulator</b> di kanan atas: perangkat virtual mengirim data dari model terkalibrasi (BMKG, Open-Meteo, ASHRAE).</p>
+      </div>
+    </div>
+    <div class="ax-card">
+      <h3>Daftar perangkat</h3>
+      <div style="overflow-x:auto"><table class="table"><thead><tr><th>ID</th><th>Lokasi</th><th>Modul</th><th>Sumber</th><th>Terakhir</th><th>Intake</th><th>Outlet</th><th>Air</th><th>Baterai</th><th></th></tr></thead><tbody id="devBody"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/wind.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/calibration.js"></script>
+<script type="module" src="js/apps.js"></script>
+</body>
+</html>
