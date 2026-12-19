@@ -38,9 +38,9 @@
     <div class="mobile-top"><button id="openSide" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b class="brand" style="font-size:1.1rem">AeroGrove</b><span class="dot"></span></div>
     <main class="main">
       <div class="topbar">
-        <div><h1 id="greet">Halo!</h1><p id="viewSub">Ringkasan kondisi modul AeroGrove · Halte Surakarta</p></div>
+        <div><h1 id="greet">Halo!</h1><p id="viewSub">Data langsung dari sensor modul AeroGrove</p></div>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-          <span class="pill"><span class="dot"></span>Modul #01 · Online</span>
+          <span class="pill"><span class="dot" id="hwDot"></span><span id="hwTxt">Menunggu hardware</span></span>
           <span class="pill" id="clock">--:--</span>
         </div>
       </div>
@@ -48,15 +48,15 @@
       <!-- DASHBOARD -->
       <section class="view active" id="v-dashboard" style="padding:0">
         <div class="grid g4">
-          <div class="kpi"><div class="k-ico" style="background:#fff1e6">🌡️</div><small>Suhu luar</small><div class="v" id="kIn">--<span>°C</span></div><div class="trend" id="kFeel">terasa --</div></div>
-          <div class="kpi"><div class="k-ico" style="background:var(--g100)">🍃</div><small>Suhu keluaran</small><div class="v" id="kOut">--<span>°C</span></div><div class="trend" id="kDelta">▼ --</div></div>
-          <div class="kpi"><div class="k-ico" style="background:#e6f4fb">💧</div><small>Kelembapan keluaran</small><div class="v" id="kRH">--<span>%</span></div><div class="trend" id="kRHin">luar --</div></div>
-          <div class="kpi"><div class="k-ico" style="background:#fff8dc">☀️</div><small>Daya surya</small><div class="v" id="kSolar">--<span>W</span></div><div class="trend" id="kBatt">baterai --</div></div>
+          <div class="kpi"><div class="k-ico" style="background:#fff1e6">🌡️</div><small>Suhu masuk</small><div class="v" id="kIn">0<span>°C</span></div><div class="trend" id="kFeel">menunggu hardware</div></div>
+          <div class="kpi"><div class="k-ico" style="background:var(--g100)">🍃</div><small>Suhu keluaran</small><div class="v" id="kOut">0<span>°C</span></div><div class="trend" id="kDelta">menunggu hardware</div></div>
+          <div class="kpi"><div class="k-ico" style="background:#e6f4fb">💧</div><small>Kelembapan keluaran</small><div class="v" id="kRH">0<span>%</span></div><div class="trend" id="kRHin">menunggu hardware</div></div>
+          <div class="kpi"><div class="k-ico" style="background:#fff8dc">🔋</div><small>Arus baterai</small><div class="v" id="kAmp">0<span>A</span></div><div class="trend" id="kWater">menunggu hardware</div></div>
         </div>
         <div class="grid g3" style="margin-top:1.1rem">
           <div class="panel span2">
-            <div class="panel-head"><div><h3>Suhu 60 detik terakhir</h3><p class="sub">Simulasi terkalibrasi: iklim BMKG 2010–2020 (Surakarta), radiasi Open-Meteo, kenyamanan ASHRAE DB II</p></div>
-              <div class="legend"><span><i style="background:#ef8a3d"></i>Luar</span><span><i style="background:var(--g500)"></i>Keluaran</span></div></div>
+            <div class="panel-head"><div><h3>Suhu 5 menit terakhir</h3><p class="sub">Pembacaan sensor SHT31 udara masuk dan udara keluar</p></div>
+              <div class="legend"><span><i style="background:#ef8a3d"></i>Masuk</span><span><i style="background:var(--g500)"></i>Keluaran</span></div></div>
             <canvas class="chart" id="chart"></canvas>
           </div>
           <div class="panel">
@@ -72,12 +72,12 @@
           </div>
         </div>
         <div class="grid g3" style="margin-top:1.1rem">
-          <div class="panel"><h3>Baterai</h3><p class="sub">Penyimpanan energi surya</p>
-            <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#e7f7ef" stroke-width="18" stroke-linecap="round"/><path id="gBatt" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#2fa873" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/></svg><b id="gBattV">--%</b></div></div>
-          <div class="panel"><h3>Tirai air</h3><p class="sub">Laju aliran pompa</p>
-            <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#e6f4fb" stroke-width="18" stroke-linecap="round"/><path id="gWater" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#5fb7d6" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/></svg><b id="gWaterV">-- L/mnt</b></div></div>
+          <div class="panel"><h3>Kipas</h3><p class="sub">Kecepatan kipas saat ini</p>
+            <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#e7f7ef" stroke-width="18" stroke-linecap="round"/><path id="gFan" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#2fa873" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/></svg><b id="gFanV">0%</b></div></div>
+          <div class="panel"><h3>Tirai air</h3><p class="sub">Perkiraan debit pompa per menit</p>
+            <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#e6f4fb" stroke-width="18" stroke-linecap="round"/><path id="gWater" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#5fb7d6" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/></svg><b id="gWaterV">0 mL</b></div></div>
           <div class="panel"><h3>Kenyamanan termal</h3><p class="sub" id="gComfortS">Skala sensasi termal ASHRAE</p>
-            <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#fff1e6" stroke-width="18" stroke-linecap="round"/><path id="gComfort" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#17694a" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/></svg><b id="gComfortV">--</b></div></div>
+            <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#fff1e6" stroke-width="18" stroke-linecap="round"/><path id="gComfort" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#17694a" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/></svg><b id="gComfortV">0</b></div></div>
         </div>
       </section>
 
@@ -85,7 +85,7 @@
       <section class="view" id="v-kontrol" style="padding:0">
         <div class="grid g2">
           <div class="panel">
-            <h3>Pengaturan modul</h3><p class="sub">Perubahan disimpan ke akunmu (Firebase)</p>
+            <h3>Pengaturan modul</h3><p class="sub">Disimpan ke akunmu dan tampil di pratinjau. Untuk mengendalikan alat, buka <a class="link" href="apps.html#twin">AIoT Console</a>.</p>
             <div class="ctrl"><div><b>Sistem AeroGrove</b><small>Hidup / mati seluruh modul</small></div><label class="switch"><input type="checkbox" id="cPower" checked><span></span></label></div>
             <div class="ctrl"><div><b>Tirai air (pompa)</b><small>Air mengalir atas → bawah</small></div><label class="switch"><input type="checkbox" id="cWater" checked><span></span></label></div>
             <div class="ctrl"><div><b>Lampu warm light</b><small>Pencahayaan hangat 3000K</small></div><label class="switch"><input type="checkbox" id="cLight"><span></span></label></div>
@@ -99,13 +99,13 @@
               <div class="m-layer m-fan"><svg viewBox="0 0 100 100"><g fill="#8a9a93"><circle cx="50" cy="50" r="8"/><path d="M50 42C45 25 55 12 64 18 70 24 60 38 50 42z"/><path d="M58 50C75 45 88 55 82 64 76 70 62 60 58 50z"/><path d="M50 58C55 75 45 88 36 82 30 76 40 62 50 58z"/><path d="M42 50C25 55 12 45 18 36 24 30 38 40 42 50z"/></g></svg></div>
               <div class="m-layer m-terra"><div class="m-rain"></div></div>
               <div class="m-layer m-bamboo"></div>
-              <div class="m-layer m-plant">🪻🌿🌾</div>
+              <div class="m-layer m-plant">🍃🌿🌾</div>
               <div class="m-light"></div>
             </div>
             <div class="grid g3" style="margin-top:1rem">
-              <div class="kpi"><small>Konsumsi</small><div class="v" id="pUse">--<span>W</span></div></div>
-              <div class="kpi"><small>Aliran udara</small><div class="v" id="pFlow">--<span>m³/s</span></div></div>
-              <div class="kpi"><small>Estimasi baterai</small><div class="v" id="pRun">--<span>jam</span></div></div>
+              <div class="kpi"><small>Kipas alat</small><div class="v" id="pFan">0<span>%</span></div></div>
+              <div class="kpi"><small>Debit pompa alat</small><div class="v" id="pFlow">0<span>mL/mnt</span></div></div>
+              <div class="kpi"><small>Arus baterai</small><div class="v" id="pAmp">0<span>A</span></div></div>
             </div>
           </div>
         </div>
@@ -159,7 +159,7 @@
               <div class="grid g2" style="gap:.6rem"><div class="field"><label>Suhu luar (°C)</label><input id="lIn" type="number" step=".1" required placeholder="34.5"></div>
               <div class="field"><label>Suhu keluar (°C)</label><input id="lOut" type="number" step=".1" required placeholder="28.9"></div></div>
               <div class="field"><label>Kelembapan (%)</label><input id="lRH" type="number" step="1" placeholder="60"></div>
-              <div class="field"><label>Catatan</label><textarea id="lNote" rows="3" placeholder="Aroma lavender terasa, pengunjung merasa nyaman…"></textarea></div>
+              <div class="field"><label>Catatan</label><textarea id="lNote" rows="3" placeholder="Aroma peppermint terasa, pengunjung merasa nyaman…"></textarea></div>
               <button class="btn btn-primary" style="width:100%;justify-content:center">Simpan catatan</button>
             </form>
           </div>
@@ -180,7 +180,7 @@
             <p class="small">Dinding pendingin modular untuk halte bus dan ruang publik terbuka. Lapisan terakota–serabut kelapa yang dibasahi tirai air, rangka bambu, dan vertical farming aromatik, dengan kipas dan lampu warm light bertenaga panel surya serta baterai.</p>
           </div>
         </div>
-        <div class="panel" style="margin-top:1.1rem"><h3>Kalibrasi model</h3><p class="sub">Dataset Kaggle yang dipakai untuk menyetel simulasi dashboard</p><div id="calInfo" class="grid g2"></div></div>
+        <div class="panel" style="margin-top:1.1rem"><h3>Kalibrasi model</h3><p class="sub">Dataset Kaggle yang dipakai untuk menyetel kalkulator simulasi dan skor kenyamanan</p><div id="calInfo" class="grid g2"></div></div>
         <div class="team-grid" id="teamGrid" style="margin-top:1.1rem"></div>
       </section>
     </main>

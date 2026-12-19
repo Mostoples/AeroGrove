@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <canvas id="wind" data-intensity="1"></canvas>
@@ -49,18 +50,18 @@
           <a href="#lapisan" class="btn btn-ghost">Lihat Lapisan</a>
         </div>
         <div class="hero-stats reveal d4">
-          <div><b data-count="5" data-suffix="">0</b><span>Tanaman aromatik</span></div>
+          <div><b data-count="5" data-suffix="">0</b><span>Jenis tanaman</span></div>
           <div><b data-count="4" data-suffix="">0</b><span>Lapisan modular</span></div>
           <div><b data-count="100" data-suffix="%">0</b><span>Tenaga surya</span></div>
         </div>
       </div>
-      <div class="hero-visual reveal d2">
+      <div class="hero-visual reveal d2" id="heroVisual">
         <div class="hero-card" id="tilt">
           <img src="assets/halte-modular.jpg" alt="Render 3D AeroGrove: atap panel surya di atas dinding 6 x 2 modul 1 x 1 m berisi tabung terakota bulat dan tanaman merambat, dengan bangku marmer">
         </div>
-        <div class="float-chip chip-1"><i>💧</i><div>Tirai air<small>mengalir atas → bawah</small></div></div>
-        <div class="float-chip chip-2"><i>☀️</i><div>Panel surya + baterai<small>mandiri energi</small></div></div>
-        <div class="float-chip chip-3"><i>🌿</i><div>Aromaterapi pasif<small>lavender · peppermint</small></div></div>
+        <div class="float-chip chip-1" data-view="air"><i>💧</i><div>Tirai air<small>mengalir atas → bawah</small></div></div>
+        <div class="float-chip chip-2" data-view="surya"><i>☀️</i><div>Panel surya + baterai<small>mandiri energi</small></div></div>
+        <div class="float-chip chip-3" data-view="tanaman"><i>🌿</i><div>Aromaterapi pasif<small>peppermint · serai</small></div></div>
       </div>
     </div>
     <div class="scroll-hint"><span></span>gulir</div>
@@ -89,8 +90,8 @@
         <p class="small">Siang hari tropis · nilai ilustratif dari model simulasi</p>
         <div class="thermo-row"><label>🔥 Aspal jalan</label><div class="bar"><i data-w="92" style="background:linear-gradient(90deg,#f6b26b,#e0533d)"></i></div><b>48°C</b></div>
         <div class="thermo-row"><label>🧱 Halte biasa</label><div class="bar"><i data-w="72" style="background:linear-gradient(90deg,#f6d36b,#ef8a3d)"></i></div><b>35°C</b></div>
-        <div class="thermo-row"><label>🌿 Dekat AeroGrove</label><div class="bar"><i data-w="48" style="background:linear-gradient(90deg,var(--g300),var(--g600))"></i></div><b>~29°C</b></div>
-        <p class="small" style="margin-top:1rem">Angka AeroGrove adalah perkiraan pendinginan evaporatif pada RH ±60%. Nilai sebenarnya akan diukur dalam penelitian.</p>
+        <div class="thermo-row"><label>🌿 Dekat AeroGrove</label><div class="bar"><i data-w="56" style="background:linear-gradient(90deg,var(--g300),var(--g600))"></i></div><b>30,5°C</b></div>
+        <p class="small" style="margin-top:1rem">Angka AeroGrove adalah perkiraan model untuk udara 35°C, kelembapan 60%, dan kipas 60%. Nilai sebenarnya akan diukur dalam penelitian.</p>
       </div>
     </div>
   </section>
@@ -101,7 +102,7 @@
       <div class="center">
         <span class="eyebrow reveal">Sistem Multi-Layer</span>
         <h2 class="reveal d1">Empat lapisan, satu hembusan sejuk.</h2>
-        <p class="lead reveal d2">Klik lapisan untuk melihat fungsinya. Tekan "Urai" untuk memisahkan modul.</p>
+        <p class="lead reveal d2">Klik lapisan untuk melihat fungsinya, seret untuk memutar, dan tekan "Urai Modul" untuk memisahkan lapisan.</p>
       </div>
       <div class="layers-grid">
         <div class="reveal">
@@ -122,7 +123,7 @@
           <div class="layer-item reveal" data-i="0"><span class="layer-num" style="background:#8a9a93">1</span><div><h4>Kipas di bagian belakang</h4><p>Menarik udara panas dan mendorongnya melewati lapisan basah. Kecepatannya dapat diatur, dengan daya dari panel surya.</p></div></div>
           <div class="layer-item reveal d1" data-i="1"><span class="layer-num" style="background:var(--terra)">2</span><div><h4>Tabung terakota + serabut kelapa</h4><p>Tabung horizontal dari komposit tanah liat dan serabut kelapa, lubang bulatnya menghadap depan. Tirai air mengalir dari atas ke bawah, menguap, dan menyerap panas udara yang melewati tabung.</p></div></div>
           <div class="layer-item reveal d2" data-i="2"><span class="layer-num" style="background:#b8954a">3</span><div><h4>Rangka bambu</h4><p>Bingkai setiap kaset 1 × 1 m. Material lokal yang ringan dan terbarukan, dikunci antar-modul dengan baut sudut.</p></div></div>
-          <div class="layer-item reveal d3" data-i="3"><span class="layer-num" style="background:var(--g600)">4</span><div><h4>Vertical farming aromatik</h4><p>5 dari 9 tabung ditanami dengan pola yang sama di setiap modul, sehingga hijaunya merata: lavender, peppermint, serai, Boston fern, dan spider plant.</p></div></div>
+          <div class="layer-item reveal d3" data-i="3"><span class="layer-num" style="background:var(--g600)">4</span><div><h4>Vertical farming aromatik</h4><p>5 dari 9 tabung ditanami dengan pola yang sama di setiap modul, sehingga hijaunya merata: sirih belanda, peppermint, serai, Boston fern, dan spider plant.</p></div></div>
         </div>
       </div>
     </div>
@@ -293,5 +294,31 @@
 <script src="js/wind.js"></script>
 <script src="js/shared.js"></script>
 <script src="js/landing.js"></script>
+<script type="module">
+  // Halte 3D di hero. Bila gagal dimuat, gambar render tetap tampil.
+  try {
+    const { mountShelter } = await import('./js/shelter3d.js');
+    const box = document.getElementById('heroVisual'), card = document.getElementById('tilt');
+    const view = mountShelter(card); box.classList.add('gl'); card.style.transform = '';
+    const chips = [...box.querySelectorAll('[data-view]')];
+    const focus = name => { const now = view.focus(name); chips.forEach(c => { const on = c.dataset.view === now; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on); }); };
+    chips.forEach(c => {
+      c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-pressed', false);
+      const go = () => focus(c.classList.contains('active') ? null : c.dataset.view);       // klik lagi = kembali ke tampilan penuh
+      c.onclick = go; c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    });
+    addEventListener('scroll', () => view.scroll(scrollY / innerHeight), { passive: true });
+  } catch (e) { console.warn('3D halte tidak tersedia:', e); }
+</script>
+<script type="module">
+  // Model 3D WebGL. Bila gagal dimuat, susunan lapisan CSS di #stack tetap dipakai.
+  try {
+    const { mountCassette } = await import('./js/cassette3d.js');
+    const stack = document.getElementById('stack');
+    const view = mountCassette(stack, { labels: ['① Kipas surya', '② Terakota + serabut kelapa', '③ Rangka bambu', '④ Tanaman'], onSelect: i => AGLayers.select(i) });
+    stack.classList.add('gl');
+    AGLayers.attach(view);
+  } catch (e) { console.warn('3D tidak tersedia:', e); }
+</script>
 </body>
 </html>
