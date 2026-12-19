@@ -50,7 +50,7 @@ def M():
     return dict(
         terra=mat('Terracotta', srgb('#c4693a'), 0.85), terra_in=mat('TerracottaInner', srgb('#7a3415'), 0.95),
         bamboo=mat('Bamboo', srgb('#d9b469'), 0.45), bamboo_node=mat('BambooNode', srgb('#a67a35'), 0.5),
-        leaf=mat('Leaf', srgb('#3f8a4a'), 0.5), leaf2=mat('LeafLight', srgb('#6cbf6a'), 0.5), lav=mat('Lavender', srgb('#8a63c0'), 0.6),
+        leaf=mat('Leaf', srgb('#3f8a4a'), 0.5), leaf2=mat('LeafLight', srgb('#6cbf6a'), 0.5),
         water=mat('Water', srgb('#5fb7d6'), 0.05, alpha=0.6), metal=mat('MetalDark', srgb('#2b2f2e'), 0.35, 0.8),
         alu=mat('Aluminium', srgb('#c9cfcc'), 0.3, 1.0), fan=mat('FanBlade', srgb('#e6ece9'), 0.4),
         marble=mat('Marble', srgb('#eeeeec'), 0.25), wood=mat('Wood', srgb('#7b4a2a'), 0.55),
@@ -146,19 +146,6 @@ def leaf_cluster(name, center, coll, mats, n=7, size=0.07, hang=0.0, parent=None
     return o
 
 
-def lavender(name, center, coll, mats, parent=None):
-    cx, cy, cz = center
-    g = empty(name, coll, parent=parent)
-    for k in range(3):
-        x = cx + (k - 1) * 0.03; y = cy - 0.04
-        st = cyl(f'{name}_stem{k}', 0.004, 0.16, (x, y, cz + 0.08), mats['leaf'], coll, verts=6, parent=g)
-        for j in range(5):
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.011, segments=8, ring_count=6, location=(x, y, cz + 0.12 + j * 0.016))
-            b = bpy.context.active_object; b.name = f'{name}_bud{k}_{j}'; b.scale = (1, 1, 1.4); b.data.materials.append(mats['lav'])
-            add(b, coll); b.parent = g
-    return g
-
-
 def fan_unit(name, loc, r, coll, mats, parent=None, animate=True):
     root = empty(name, coll, loc=loc, parent=parent)
     bpy.ops.mesh.primitive_torus_add(major_radius=r + 0.02, minor_radius=0.02, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0), major_segments=32, minor_segments=8)
@@ -221,8 +208,7 @@ def build_cassette(coll, mats, origin=(0, 0, 0), name='Cassette', fan=True, anim
                 if (r + k) % 2: continue
                 cx, cz = -p + k * p, MOD / 2 - p + r * p
                 if r == 1 and k == 1:
-                    lavender('Lavender', (cx, -L / 2, cz - R * 0.6), coll, mats, parent=g_pl)
-                    leaf_cluster('LeafCore', (cx, -L / 2 - 0.01, cz - R * 0.5), coll, mats, n=6, size=0.05, parent=g_pl)
+                    leaf_cluster('SirihBelanda', (cx, -L / 2 - 0.02, cz - R * 0.5), coll, mats, n=9, size=0.07, hang=0.26, parent=g_pl)
                 else:
                     leaf_cluster(f'Pothos_{r}{k}', (cx, -L / 2 - 0.02, cz - R * 0.45), coll, mats, n=7, size=0.06, hang=0.18, parent=g_pl)
     if fan:

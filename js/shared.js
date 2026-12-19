@@ -1,9 +1,9 @@
 // Fungsi bersama: tanaman, tim, dan model pendinginan evaporatif.
 window.AG = (function () {
   const herbs = [
-    { id: 'lavender', e: '🪻', name: 'Lavender', latin: 'Lavandula angustifolia',
-      desc: 'Aromanya dikenal menenangkan dan sering dipakai untuk relaksasi serta mengurangi stres.',
-      tags: ['Relaksasi', 'Aroma lembut'], calm: 9, fresh: 5, air: 4 },
+    { id: 'sirih-belanda', e: '🍃', name: 'Sirih Belanda', latin: 'Epipremnum aureum',
+      desc: 'Tanaman rambat berdaun hati yang menjuntai dari tabung. Tahan tempat teduh dan mudah diperbanyak dengan setek.',
+      tags: ['Merambat', 'Tahan teduh'], calm: 6, fresh: 6, air: 8 },
     { id: 'peppermint', e: '🌿', name: 'Peppermint', latin: 'Mentha × piperita',
       desc: 'Mengandung mentol yang memberi sensasi dingin dan segar saat dihirup.',
       tags: ['Sensasi dingin', 'Segar'], calm: 5, fresh: 10, air: 4 },

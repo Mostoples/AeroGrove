@@ -48,30 +48,37 @@
   // tilt pada gambar hero
   const tilt = $('#tilt');
   tilt.parentElement.addEventListener('mousemove', e => {
+    if (tilt.parentElement.classList.contains('gl')) return;   // model 3D punya gerakan sendiri
     const r = tilt.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     tilt.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
   });
   tilt.parentElement.addEventListener('mouseleave', () => tilt.style.transform = '');
 
-  // stack lapisan
+  // stack lapisan: model WebGL (view) bila tersedia, selain itu lapisan CSS
   const stack = $('#stack'), inner = $('#stackInner');
+  let view = null, rotating = false, ang = -38, raf;
+  const setOpen = on => {
+    stack.classList.toggle('exploded', on); view && view.explode(on);
+    $('#explode').textContent = on ? 'Satukan Modul' : 'Urai Modul';
+  };
   const select = i => {
-    $$('.slab').forEach(s => s.classList.toggle('active', s.dataset.i == i));
-    $$('.layer-item').forEach(s => s.classList.toggle('active', s.dataset.i == i));
+    $$('.slab, .layer-item').forEach(s => s.classList.toggle('active', s.dataset.i == i));
+    view && view.select(i); setOpen(true);
   };
-  $$('.slab, .layer-item').forEach(el => el.addEventListener('click', () => { select(el.dataset.i); stack.classList.add('exploded'); }));
-  $('#explode').onclick = () => { stack.classList.toggle('exploded'); $('#explode').textContent = stack.classList.contains('exploded') ? 'Satukan Modul' : 'Urai Modul'; };
-  let rotating = false, ang = -38, raf;
-  $('#rotate').onclick = () => {
-    rotating = !rotating;
-    $('#rotate').textContent = rotating ? 'Hentikan' : 'Putar 3D';
-    const spin = () => { ang += .4; inner.style.transform = `rotateX(58deg) rotateZ(${ang}deg)`; if (rotating) raf = requestAnimationFrame(spin); };
-    rotating ? spin() : cancelAnimationFrame(raf);
+  const spinCss = () => { ang += .4; inner.style.transform = `rotateX(58deg) rotateZ(${ang}deg)`; raf = requestAnimationFrame(spinCss); };
+  const setSpin = on => {
+    rotating = on; $('#rotate').textContent = on ? 'Hentikan' : 'Putar 3D';
+    cancelAnimationFrame(raf);
+    if (view) view.spin(on); else if (on) spinCss();
   };
-  // drag untuk memutar
+  $$('.slab, .layer-item').forEach(el => el.addEventListener('click', () => select(el.dataset.i)));
+  $('#explode').onclick = () => setOpen(!stack.classList.contains('exploded'));
+  $('#rotate').onclick = () => setSpin(!rotating);
+  window.AGLayers = { select, attach(v) { view = v; v.explode(stack.classList.contains('exploded')); setSpin(!matchMedia('(prefers-reduced-motion: reduce)').matches); } };
+  // drag untuk memutar (hanya lapisan CSS; model WebGL punya kendali sendiri)
   let drag = null;
-  stack.addEventListener('pointerdown', e => { drag = e.clientX; });
+  stack.addEventListener('pointerdown', e => { if (!view) drag = e.clientX; });
   addEventListener('pointerup', () => drag = null);
   addEventListener('pointermove', e => {
     if (drag === null) return;

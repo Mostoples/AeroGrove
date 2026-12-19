@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/apps.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </head>
 <body class="apps">
@@ -27,7 +28,6 @@
     <button data-v="devices">Perangkat</button>
   </nav>
   <div class="ax-right">
-    <label class="ax-sim" title="Perangkat virtual untuk uji coba tanpa hardware"><input type="checkbox" id="simToggle" checked><span></span>Simulator</label>
     <span class="pill"><span class="dot" id="connDot"></span><span id="connTxt">Menghubungkan…</span></span>
     <a href="app.html" class="btn btn-ghost ax-small">Dashboard</a>
     <button class="ax-user" id="logout" title="Keluar"><span id="uAv">AG</span></button>
@@ -41,12 +41,13 @@
       <div class="ax-hero-text">
         <span class="eyebrow">AeroGrove Fleet · Surakarta</span>
         <h1>Setiap modul terhubung,<br><em>setiap hembusan terukur.</em></h1>
-        <p class="lead">Sensor ESP32 di setiap dinding AeroGrove mengirim suhu, kelembapan, air, kipas, dan energi surya ke cloud. AI memprediksi kenyamanan, mendeteksi gangguan, dan mengatur kipas serta pompa secara otomatis.</p>
+        <p class="lead">Sensor ESP32 di setiap dinding AeroGrove mengirim suhu, kelembapan, status air, kipas, dan arus baterai ke cloud. AI memprediksi kenyamanan, mendeteksi gangguan, dan memberi rekomendasi kendali. Angka tampil 0 sampai hardware terhubung.</p>
+        <p style="margin:1rem 0 1.2rem"><button class="btn btn-primary" type="button" data-connect>Sambungkan ke alat</button></p>
         <div class="ax-kpis" id="kpis">
-          <div><b id="kOnline">–</b><span>perangkat online</span></div>
-          <div><b id="kDT">–</b><span>rata-rata ΔT</span></div>
-          <div><b id="kSolar">–</b><span>daya surya kini</span></div>
-          <div><b id="kAlerts">–</b><span>peringatan aktif</span></div>
+          <div><b id="kOnline">0</b><span>perangkat online</span></div>
+          <div><b id="kDT">0</b><span>rata-rata ΔT</span></div>
+          <div><b id="kTout">0</b><span>rata-rata suhu keluar</span></div>
+          <div><b id="kAlerts">0</b><span>peringatan aktif</span></div>
         </div>
       </div>
       <div class="ax-hero-3d">
@@ -57,13 +58,13 @@
           <button class="hs cool" slot="hotspot-out" data-position="3.05 1.75 0.75" data-normal="0 0 1"><i></i><span id="hsOut">Outlet –</span></button>
           <button class="hs solar" slot="hotspot-sun" data-position="0 3.3 -0.3" data-normal="0 1 0"><i></i><span id="hsSun">Surya –</span></button>
         </model-viewer>
-        <div class="ax-hero-cap" id="heroCap">Halte Slamet Riyadi · live</div>
+        <div class="ax-hero-cap" id="heroCap">Menunggu hardware</div>
       </div>
     </div>
 
     <div class="ax-grid ax-g3">
       <div class="ax-card ax-span2">
-        <div class="ax-head"><div><h3>Peta armada</h3><p class="sub">Lokasi pilot (rencana) · klik penanda untuk memilih perangkat</p></div></div>
+        <div class="ax-head"><div><h3>Peta armada</h3><p class="sub">Klik penanda untuk memilih perangkat</p></div></div>
         <div id="map" class="ax-map"></div>
       </div>
       <div class="ax-card">
@@ -75,7 +76,7 @@
     <div class="ax-grid ax-g3">
       <div class="ax-card ax-span2">
         <div class="ax-head">
-          <div><h3>Telemetri <span id="telDev" class="ax-mono"></span></h3><p class="sub">Suhu intake vs outlet · kelembapan · putaran kipas</p></div>
+          <div><h3>Telemetri <span id="telDev" class="ax-mono"></span></h3><p class="sub">Suhu intake vs outlet · kelembapan · kecepatan kipas</p></div>
           <div class="legend"><span><i style="background:#ef8a3d"></i>Intake</span><span><i style="background:#2fa873"></i>Outlet</span><span><i style="background:#5fb7d6"></i>RH out</span><span><i style="background:#b9622d;opacity:.5"></i>Prediksi AI</span></div>
         </div>
         <canvas id="telChart" class="ax-chart"></canvas>
@@ -101,13 +102,15 @@
           <button class="hs water" slot="hotspot-drip" data-position="0 1.03 -0.18" data-normal="0 1 0" data-m="cassette"><i></i><span id="tDrip">Air –</span></button>
           <button class="hs" slot="hotspot-plant" data-position="0.33 0.18 0.24" data-normal="0 0 1" data-m="cassette"><i></i><span id="tPlant">Tanaman</span></button>
         </model-viewer>
+        <div class="ax-gl" id="twinGL" hidden></div>
+        <button class="btn btn-ghost ax-small ax-explode" id="twinExplode" hidden>Urai</button>
         <div class="ax-twin-tools" id="layerTools">
           <span>Lapisan:</span>
-          <label><input type="checkbox" data-mat="Leaf,LeafLight,Lavender" checked>Tanaman</label>
-          <label><input type="checkbox" data-mat="Terracotta,TerracottaInner" checked>Tabung terakota</label>
-          <label><input type="checkbox" data-mat="Bamboo,BambooNode" checked>Bambu</label>
-          <label><input type="checkbox" data-mat="Water,Aluminium" checked>Air</label>
-          <label><input type="checkbox" data-mat="FanBlade,MetalDark" checked>Kipas</label>
+          <label><input type="checkbox" data-layer="3" data-mat="Leaf,LeafLight" checked>Tanaman</label>
+          <label><input type="checkbox" data-layer="1" data-mat="Terracotta,TerracottaInner" checked>Tabung terakota</label>
+          <label><input type="checkbox" data-layer="2" data-mat="Bamboo,BambooNode" checked>Bambu</label>
+          <label><input type="checkbox" data-layer="water" data-mat="Water,Aluminium" checked>Air</label>
+          <label><input type="checkbox" data-layer="0" data-mat="FanBlade,MetalDark" checked>Kipas</label>
         </div>
       </div>
       <div class="ax-side">
@@ -117,9 +120,10 @@
         </div>
         <div class="ax-card">
           <h3>Kendali</h3><p class="sub">Perintah dikirim ke perangkat lewat Firebase</p>
-          <div class="seg" id="cmdMode"><button data-m="ai" class="active">🤖 AI Auto</button><button data-m="manual">Manual</button><button data-m="eco">Eko</button></div>
+          <div class="seg" id="cmdMode"><button data-m="ai" class="active">🤖 AI Auto</button><button data-m="manual">Manual</button><button data-m="eco" id="ecoBtn">Eko</button></div>
           <div class="range"><div class="range-head">Kipas <b id="cmdFanV">60%</b></div><input type="range" id="cmdFan" min="0" max="100" value="60"></div>
           <div class="ctrl"><div><b>Pompa tirai air</b></div><label class="switch"><input type="checkbox" id="cmdPump" checked><span></span></label></div>
+          <div class="ctrl" id="mistRow"><div><b>Mist maker</b></div><label class="switch"><input type="checkbox" id="cmdMist"><span></span></label></div>
           <div class="ctrl"><div><b>Lampu warm light</b></div><label class="switch"><input type="checkbox" id="cmdLight"><span></span></label></div>
           <p class="small" id="cmdAck">–</p>
         </div>
@@ -132,11 +136,11 @@
     <div class="ax-grid ax-g3">
       <div class="ax-card ax-ai-score">
         <h3>Skor kenyamanan</h3><p class="sub">Prediksi sensasi termal (ASHRAE, iklim tropis)</p>
-        <div class="ax-ring" id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="ringFg"/></svg><b id="ringV">–</b><small id="ringL">–</small></div>
+        <div class="ax-ring" id="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="ringFg"/></svg><b id="ringV">0</b><small id="ringL">Menunggu</small></div>
         <div class="ax-mini" id="aiComfort"></div>
       </div>
       <div class="ax-card ax-span2">
-        <div class="ax-head"><div><h3>Keputusan AI</h3><p class="sub">Kebijakan kontrol otomatis · diperbarui tiap siklus telemetri</p></div><span class="badge" id="aiModeBadge">AI Auto</span></div>
+        <div class="ax-head"><div><h3>Keputusan AI</h3><p class="sub">Diperbarui tiap data baru dari hardware</p></div><span class="badge" id="aiModeBadge">AI Auto</span></div>
         <div class="ax-decision" id="aiDecision"></div>
       </div>
     </div>
@@ -150,15 +154,6 @@
         <div class="ax-head"><div><h3>Rencana 24 jam</h3><p class="sub">Prakiraan iklim BMKG + surya → jadwal kipas & pompa</p></div></div>
         <canvas id="planChart" class="ax-chart small"></canvas>
         <p class="small">Garis: suhu udara prakiraan. Batang: kipas terjadwal. Area: daya surya.</p>
-      </div>
-    </div>
-    <div class="ax-card">
-      <div class="ax-head"><div><h3>Uji deteksi anomali</h3><p class="sub">Suntikkan gangguan ke perangkat virtual dan lihat AI mendeteksinya</p></div></div>
-      <div class="ax-faults">
-        <button class="btn btn-ghost" data-fault="clog">🧱 Tabung kering/tersumbat</button>
-        <button class="btn btn-ghost" data-fault="water">💧 Air tangki menipis</button>
-        <button class="btn btn-ghost" data-fault="fan">🌀 Kipas macet</button>
-        <button class="btn btn-ghost" data-fault="none">✅ Pulihkan normal</button>
       </div>
     </div>
   </section>
@@ -183,16 +178,20 @@
         </form>
       </div>
       <div class="ax-card">
-        <h3>Hubungkan hardware</h3><p class="sub">ESP32 + SHT31 (intake & outlet) + sensor level air + INA219 + kipas PWM</p>
+        <h3>Hubungkan hardware</h3><p class="sub">ESP32 + SHT31 (intake & outlet) + float switch + ACS712 + kipas PWM</p>
+        <p style="margin:0 0 1rem"><button class="btn btn-primary" type="button" data-connect>Sambungkan ke alat</button></p>
         <ol class="ax-steps">
-          <li>Unduh firmware <a class="link" href="firmware/aerogrove_node.ino" download>aerogrove_node.ino</a> (Arduino IDE, board ESP32).</li>
-          <li>Isi Wi-Fi, email &amp; kata sandi akun AeroGrove, dan <b>ID perangkat</b> di bagian konfigurasi.</li>
-          <li>Perangkat menulis ke jalur Firebase berikut, lalu muncul otomatis di konsol:</li>
+          <li><b>Purwarupa</b> (firmware <span class="ax-mono">aerogrove_ap</span>): isi akun Firebase di <span class="ax-mono">config.h</span>, unggah, lalu sambungkan ke WiFi internet lewat dashboard alat.</li>
+          <li>Purwarupa muncul otomatis di konsol begitu data pertama masuk.</li>
+          <li>Untuk <b>perangkat tambahan</b>, pakai <a class="link" href="firmware/aerogrove_node.ino" download>aerogrove_node.ino</a> dan daftarkan ID-nya di formulir sebelah.</li>
         </ol>
-        <pre class="ax-code" id="pathDoc">fleet/&lt;uid&gt;/latest/&lt;deviceId&gt;
+        <pre class="ax-code" id="pathDoc">aerogrove/status   ← data purwarupa
+aerogrove/cmd      ← perintah untuk purwarupa
+
+fleet/&lt;uid&gt;/latest/&lt;deviceId&gt;
 fleet/&lt;uid&gt;/history/&lt;deviceId&gt;/&lt;push&gt;
 fleet/&lt;uid&gt;/cmd/&lt;deviceId&gt;   ← perintah dari konsol</pre>
-        <p class="small">Selama hardware belum terpasang, nyalakan <b>Simulator</b> di kanan atas: perangkat virtual mengirim data dari model terkalibrasi (BMKG, Open-Meteo, ASHRAE).</p>
+        <p class="small">Selama hardware belum mengirim data, semua angka tampil 0.</p>
       </div>
     </div>
     <div class="ax-card">
@@ -208,5 +207,6 @@ fleet/&lt;uid&gt;/cmd/&lt;deviceId&gt;   ← perintah dari konsol</pre>
 <script src="js/shared.js"></script>
 <script src="js/calibration.js"></script>
 <script type="module" src="js/apps.js"></script>
+<script type="module" src="js/connect.js"></script>
 </body>
 </html>

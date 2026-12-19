@@ -1,5 +1,15 @@
 {
   "rules": {
+    "aerogrove": {
+      "status": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.token.email === 'aero123@gmail.com'"
+      },
+      "cmd": {
+        ".read": "auth != null && auth.token.email === 'aero123@gmail.com'",
+        ".write": "auth != null"
+      }
+    },
     "users": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
