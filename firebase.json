@@ -1,7 +1,7 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", "database.rules.json", ".firebaserc", "**/.*", "video/**", "blender/**", "data/**", "calibration/**", "brand/**", "surat/**", "paper/**", "deck/**", "print/**", "firmware/**", "**/*.py", "README.md", "**/node_modules/**"],
+    "ignore": ["firebase.json", "database.rules.json", ".firebaserc", "**/.*", "video/**", "blender/**", "data/**", "calibration/**", "brand/**", "surat/**", "paper/**", "deck/**", "print/**", "firmware/**", "aerogrove_ap/**", "**/*.py", "README.md", "**/node_modules/**"],
     "cleanUrls": true,
     "headers": [{ "source": "**/*.@(png|jpg|mp4)", "headers": [{ "key": "Cache-Control", "value": "max-age=86400" }] }]
   },

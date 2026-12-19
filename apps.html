@@ -42,6 +42,7 @@
         <span class="eyebrow">AeroGrove Fleet · Surakarta</span>
         <h1>Setiap modul terhubung,<br><em>setiap hembusan terukur.</em></h1>
         <p class="lead">Sensor ESP32 di setiap dinding AeroGrove mengirim suhu, kelembapan, status air, kipas, dan arus baterai ke cloud. AI memprediksi kenyamanan, mendeteksi gangguan, dan memberi rekomendasi kendali. Angka tampil 0 sampai hardware terhubung.</p>
+        <p style="margin:1rem 0 1.2rem"><button class="btn btn-primary" type="button" data-connect>Sambungkan ke alat</button></p>
         <div class="ax-kpis" id="kpis">
           <div><b id="kOnline">0</b><span>perangkat online</span></div>
           <div><b id="kDT">0</b><span>rata-rata ΔT</span></div>
@@ -122,6 +123,7 @@
           <div class="seg" id="cmdMode"><button data-m="ai" class="active">🤖 AI Auto</button><button data-m="manual">Manual</button><button data-m="eco" id="ecoBtn">Eko</button></div>
           <div class="range"><div class="range-head">Kipas <b id="cmdFanV">60%</b></div><input type="range" id="cmdFan" min="0" max="100" value="60"></div>
           <div class="ctrl"><div><b>Pompa tirai air</b></div><label class="switch"><input type="checkbox" id="cmdPump" checked><span></span></label></div>
+          <div class="ctrl" id="mistRow"><div><b>Mist maker</b></div><label class="switch"><input type="checkbox" id="cmdMist"><span></span></label></div>
           <div class="ctrl"><div><b>Lampu warm light</b></div><label class="switch"><input type="checkbox" id="cmdLight"><span></span></label></div>
           <p class="small" id="cmdAck">–</p>
         </div>
@@ -177,6 +179,7 @@
       </div>
       <div class="ax-card">
         <h3>Hubungkan hardware</h3><p class="sub">ESP32 + SHT31 (intake & outlet) + float switch + ACS712 + kipas PWM</p>
+        <p style="margin:0 0 1rem"><button class="btn btn-primary" type="button" data-connect>Sambungkan ke alat</button></p>
         <ol class="ax-steps">
           <li><b>Purwarupa</b> (firmware <span class="ax-mono">aerogrove_ap</span>): isi akun Firebase di <span class="ax-mono">config.h</span>, unggah, lalu sambungkan ke WiFi internet lewat dashboard alat.</li>
           <li>Purwarupa muncul otomatis di konsol begitu data pertama masuk.</li>
@@ -204,5 +207,6 @@ fleet/&lt;uid&gt;/cmd/&lt;deviceId&gt;   ← perintah dari konsol</pre>
 <script src="js/shared.js"></script>
 <script src="js/calibration.js"></script>
 <script type="module" src="js/apps.js"></script>
+<script type="module" src="js/connect.js"></script>
 </body>
 </html>

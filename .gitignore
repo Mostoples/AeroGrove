@@ -4,6 +4,7 @@ surat/
 # Kredensial & cache tool
 .firebase/
 .env*
+aerogrove_ap/config.h
 kaggle.json
 **/__pycache__/
 **/node_modules/

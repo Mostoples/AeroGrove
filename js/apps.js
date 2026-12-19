@@ -306,8 +306,9 @@ function syncCmdUI() {
   $('#ecoBtn').hidden = proto;
   $$('#cmdMode button').forEach(b => b.classList.toggle('active', b.dataset.m === c.mode));
   $('#cmdFan').value = c.fan; $('#cmdFanV').textContent = c.fan + '%'; AG.fillRange($('#cmdFan'));
-  $('#cmdPump').checked = !!c.pump; $('#cmdLight').checked = !!c.light;
+  $('#cmdPump').checked = !!c.pump; $('#cmdLight').checked = !!c.light; $('#cmdMist').checked = !!c.mist;
   const manual = c.mode !== 'ai'; ['#cmdFan', '#cmdPump', '#cmdLight'].forEach(s => $(s).disabled = !manual && s !== '#cmdFan' ? true : !manual);
+  $('#mistRow').style.display = proto ? '' : 'none'; $('#cmdMist').disabled = !manual;   // hanya purwarupa yang punya mist maker
   if (proto) $('#cmdPump').disabled = false;                             // pompa purwarupa selalu manual
   $('#cmdAck').textContent = !live(sel) ? 'Menunggu hardware. Perintah belum bisa dijalankan.' : proto && c.mode === 'ai' ? 'Mode otomatis: kipas, mist maker, dan lampu diatur alat. Pompa tetap dinyalakan dari sini.' : c.mode === 'ai' ? 'Mode AI Auto: kipas, pompa, dan lampu diatur oleh kebijakan AI.' : `Perintah terakhir ${new Date(c.ts).toLocaleTimeString('id-ID')}`;
 }
@@ -326,6 +327,7 @@ $('#cmdFan').oninput = e => { $('#cmdFanV').textContent = e.target.value + '%'; 
 $('#cmdFan').onchange = e => sendCmd({ fan: +e.target.value });
 $('#cmdPump').onchange = e => sendCmd({ pump: e.target.checked });
 $('#cmdLight').onchange = e => sendCmd({ light: e.target.checked });
+$('#cmdMist').onchange = e => sendCmd({ mist: e.target.checked });
 
 // tab
 $$('#tabs button').forEach(b => b.onclick = () => {
